@@ -30,17 +30,17 @@
 .shipment-facts dt { color: var(--muted); font-size: .82rem }
 .shipment-facts dd { margin: 0; font-weight: 600 }
 .shipment-progress { position: relative; margin-block: 28px 16px }
-.shipment-route { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; text-align: center }
-.shipment-route::before { content: ""; position: absolute; inset-inline: 16.67%; inset-block-start: 13px; height: 2px; background: var(--line-2) }
-.shipment-route li { position: relative; display: grid; justify-items: center; gap: 8px; color: var(--muted); font-size: .8rem; line-height: 1.3 }
+.shipment-route { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; text-align: center }
+.shipment-route::before { content: ""; position: absolute; inset-inline: 12.5%; inset-block-start: 13px; height: 2px; background: var(--line-2) }
+.shipment-route li { position: relative; display: grid; justify-items: center; gap: 8px; padding-inline: 3px; color: var(--muted); font-size: .8rem; line-height: 1.3; text-wrap: balance }
 .shipment-stop { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--line-2); border-radius: 50%; background: var(--bg); font-weight: 700 }
 .shipment-route [aria-current="step"] { font-weight: 700; color: var(--ink) }
 .shipment-route [aria-current="step"] .shipment-stop { border-color: var(--gold); color: var(--gold) }
 .shipment-stop svg { width: 16px; height: 16px }
-.shipment-ship { position: absolute; inset-inline-start: calc(50% - 11px); inset-block-start: -17px; width: 22px; height: 22px; color: var(--gold); pointer-events: none; animation: shipment-handoff 850ms ease-out both }
+.shipment-ship { position: absolute; inset-inline-start: calc(37.5% - 11px); inset-block-start: -17px; width: 22px; height: 22px; color: var(--gold); pointer-events: none; animation: shipment-handoff 850ms ease-out both }
 @keyframes shipment-handoff {
-  from { inset-inline-start: calc(16.67% - 11px) }
-  to { inset-inline-start: calc(50% - 11px) }
+  from { inset-inline-start: calc(12.5% - 11px) }
+  to { inset-inline-start: calc(37.5% - 11px) }
 }
 @media (prefers-reduced-motion: reduce) { .shipment-ship { animation: none } }
 .delivery-help { margin-block-start: 24px }
@@ -90,6 +90,7 @@
             <span>Handed to carrier</span>
           </li>
           <li><span class="shipment-stop" aria-hidden="true"></span><span>Arrives in the UAE</span></li>
+          <li><span class="shipment-stop" aria-hidden="true"></span><span>Delivered in the UAE</span></li>
         </ol>
         <svg class="shipment-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path d="M9 5h6v5M12 2v3M6 12V8h12v4M4 16l-1-3 9-4 9 4-1 3"/>
