@@ -33,7 +33,7 @@ QT_AR.add({
   "Company":"الشركة",
   "(optional)":"(اختياري)",
   "(8+ characters)":"(8 أحرف أو أكثر)",
-  "Mobile / WhatsApp":"الجوال / واتساب",
+  "Mobile":"الجوال",
   "I agree that Queen Tech Solutions may contact me about my account and its services.":"أوافق على أن تتواصل معي كوين تك للحلول التقنية بخصوص حسابي وخدماتها.",
   "Please wait…":"يرجى الانتظار…",
 

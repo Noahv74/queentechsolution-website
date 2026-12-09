@@ -414,7 +414,7 @@ window.QT_BOARDS = [
       ["Put the boom in its spring-neutral position (usually vertical) before removing or changing it.", "حط الذراع في وضع السوستة المرتخية (غالباً رأسي) قبل ما تشيله أو تغيّره."],
       ["After any change to boom, spring or limits, check the balance and learn the travel again.", "بعد أي تغيير في الذراع أو السوستة أو الليمتات، افحص التوازن وعلّم المشوار تاني."]], boards: [
     { id: "titan", name: "Titan barrier board", models: "RFJ13-PLUS · RFJ10 · MQC-800 · MQC-801", display: ["4-digit LED display", "شاشة LED أربع أرقام"], codes: TITAN_GENERIC, text: true, pending: true,
-      note: ["Titan has not published its error-code list. Pick what you see below, or send us a photo of the display and the board on WhatsApp and we'll tell you the fix.", "تيتان مانشرتش قائمة أكواد الأخطاء. اختار اللي شايفه تحت، أو ابعتلنا صورة الشاشة والكارت على واتساب وهنقولك الحل."],
+      note: ["Titan has not published its error-code list. Pick what you see below, or send us a photo of the display and the board by email and we'll tell you the fix.", "تيتان مانشرتش قائمة أكواد الأخطاء. اختار اللي شايفه تحت، أو ابعتلنا صورة الشاشة والكارت بالبريد الإلكتروني وهنقولك الحل."],
       manual: [["TitanHz barrier products", "https://www.titanhz.com/titanhz-intelligent-high-speed-barrier-gate.aspx"]], videos: [] }
   ]}
 ];

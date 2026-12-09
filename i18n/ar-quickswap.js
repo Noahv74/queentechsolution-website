@@ -16,17 +16,17 @@ QT_AR.add({
   "Swap back when yours is ready":"بدّل لما جهازك يجهز",
   "Return the loaner when you collect your repaired device. We wipe it clean.":"رجّع الجهاز البديل لما تستلم جهازك. وبنمسحه بالكامل.",
   "Tell us what you need":"قولنا محتاج إيه",
-  "Company name":"اسم الشركة","Trade licence no.":"رقم الرخصة التجارية","(optional)":"(اختياري)","Your name":"اسمك","Mobile / WhatsApp":"الموبايل / واتساب",
+  "Company name":"اسم الشركة","Trade licence no.":"رقم الرخصة التجارية","(optional)":"(اختياري)","Your name":"اسمك","Mobile":"الموبايل",
   "Loaner needed":"الجهاز البديل المطلوب","Repair code":"كود الإصلاح","(if you have one)":"(لو معاك)","Needed from":"مطلوب من يوم","Anything we should know?":"حاجة عايز تقولها؟",
   "I agree to the loaner terms below.":"أوافق على شروط الجهاز البديل تحت.",
   "Send request":"ابعت الطلب",
   "Loaner terms":"شروط الجهاز البديل",
   "Free for business customers while their device is being repaired by Queen Tech.":"مجاني لعملاء الشركات طول ما جهازهم في الصيانة عند كوين تك.",
-  "Subject to availability. We confirm by WhatsApp before you come.":"حسب التوفر. بنأكدلك على واتساب قبل ما تيجي.",
+  "Subject to availability. Wait for confirmation before you come.":"حسب التوفر. استنى التأكيد قبل ما تيجي.",
   "Please have a copy of your trade licence and the Emirates ID of the person collecting.":"جهّز صورة الرخصة التجارية والهوية الإماراتية للي هيستلم.",
   "Return the loaner with its charger and accessories when you collect your repaired device.":"رجّع الجهاز البديل بالشاحن والملحقات لما تستلم جهازك.",
   "Don't keep personal files on it: we wipe every loaner when it comes back.":"ما تسيبش ملفات شخصية عليه: بنمسح كل جهاز بديل لما يرجع.",
   "A lost or damaged loaner is charged at its repair or replacement cost.":"الجهاز البديل لو ضاع أو اتكسر بيتحسب بتكلفة إصلاحه أو تغييره.",
   "Queen Tech Solutions ·":"كوين تك للحلول التقنية ·","Home":"الرئيسية","Track a repair":"تابع إصلاح","Contact":"تواصل معنا",
-  "Open every day 10am–10pm · Urgent: +971 55 797 1520":"مفتوحين كل يوم 10 ص – 10 م · للطوارئ: +971 55 797 1520"
+  "Open every day 10am–10pm":"مفتوحين كل يوم 10 ص – 10 م · للطوارئ: customercare@qts.ae"
 });

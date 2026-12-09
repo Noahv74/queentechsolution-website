@@ -164,7 +164,7 @@
     $("res").innerHTML = '<div class="kpis"><div><b>' + e.n + '</b><span>' + esc(L.cams) + '</span></div><div><b>' + cov + '%</b><span>' + esc(L.cov) + '</span></div><div><b>' + esc(e.nvr.replace("nvr", "")) + 'ch</b><span>' + esc(L.nvr) + '</span></div><div><b>' + e.disks.join("+") + ' ' + esc(L.tb) + '</b><span>' + esc(L.hdd) + ' · ' + S.days + (ar ? " يوم" : " days") + '</span></div></div>' +
       (cov < 100 ? '<p class="muted small">' + esc(L.gaps) + '</p>' : '') + '<ol class="camlist">' + list + '</ol>' +
       '<table class="est"><tbody>' + rows + '</tbody><tfoot><tr><td colspan="2">' + esc(L.total) + '</td><td class="n">' + esc(L.aed) + ' ' + money(e.total) + '</td></tr></tfoot></table>';
-    $("wa").href = "https://wa.me/971557971520?text=" + encodeURIComponent(waText(r, e));
+    $("wa").href = "mailto:sales@queentechsolution.info" + encodeURIComponent(waText(r, e));
     window.QT_SHOP_PLAN = { type: "shop-plan", title: L.types[S.type] + " · " + S.W + "×" + S.D + " " + L.m, summary: e.n + " " + L.cams + " · " + cov + "% · " + e.nvr.replace("nvr", "") + "ch", total: e.total, data: { text: waText(r, e), plan: { type: S.type, W: S.W, D: S.D, items: S.items, stock: S.stock, days: S.days, brand: S.brand } } };
   }
   function waText(r, e) {

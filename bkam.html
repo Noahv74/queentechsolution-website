@@ -115,7 +115,6 @@
 <script>
 (function () {
   "use strict";
-  var WA = "971557971520";
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function t(s) { return typeof window.t === "function" ? window.t(s) : s; }
@@ -215,9 +214,9 @@
   }
   function ctaHtml(q) {
     var ours = OURS.test(q);
-    var wa = "https://wa.me/" + WA + "?text=" + E("Hello Queen Tech, I'm looking for: " + q + ". Can you give me a price" + (ours ? " with installation?" : "?"));
+    var wa = "mailto:sales@queentechsolution.info?subject=Queen%20Tech%20enquiry&body=" + E("Hello Queen Tech, I'm looking for: " + q + ". Can you give me a price" + (ours ? " with installation?" : "?"));
     return '<div class="bk-cta"><b>' + esc(t(ours ? "Want it supplied and installed?" : "Want us to find it for you?")) + '</b>' +
-      '<span class="cta-row" style="margin:0"><a class="btn btn-wa" target="_blank" rel="noopener" href="' + wa + '">' + esc(t("Ask Queen Tech on WhatsApp")) + '</a>' +
+      '<span class="cta-row" style="margin:0"><a class="btn btn-wa" target="_blank" rel="noopener" href="' + wa + '">' + esc(t("Ask Queen Tech by email")) + '</a>' +
       (ours ? '<a class="btn btn-line" href="/price.html">' + esc(t("Installation prices")) + '</a>' : '') + '</span></div>';
   }
   function liveHtml(r, q) {

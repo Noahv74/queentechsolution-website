@@ -35,7 +35,7 @@ BODY = '''
           <div class="acts2">
             <a class="btn btn-wa" id="a-prob" href="#" target="_blank" rel="noopener">Report a problem</a>
             <a class="btn btn-gold" id="a-visit" href="#" target="_blank" rel="noopener">Book a service visit</a>
-            <a class="btn btn-line" href="tel:+971557971520">Call +971 55 797 1520</a>
+
           </div>
           <h3 style="margin:24px 0 12px;font-size:1.2rem">Service history</h3>
           <ol class="tl" id="c-log"></ol>
@@ -59,7 +59,7 @@ BODY = '''
           <ul class="tips" id="tips">
             <li>Check the power: is the recorder, panel or barrier light on?</li>
             <li>Restart the internet router if the app can't connect.</li>
-            <li>Send us a photo or short video of the problem on WhatsApp.</li>
+            <li>Send us a photo or short video of the problem by email.</li>
           </ul>
           <div class="cta-row" style="margin-top:14px" id="tips-l"><a class="btn btn-line" href="/help.html">Help centre</a></div>
         </div>
@@ -95,7 +95,7 @@ const TIPS = {
   barrier: [["The arm won't move: check the error code on the board.", "It stays open: something may be standing on the loop or blocking the photocell.", "Remote doesn't work: change the remote battery first."], "/boards.html", "Barrier error codes"],
   network: [["Restart the router and wait 3 minutes.", "Slow in one room only: it may be a dead zone.", "No internet at all: check the du or e& line lights."], "/wifi-check.html", "Wi-Fi Checkup"],
   intercom: [["No picture: check the power adapter of the indoor screen.", "No sound: check the volume on the indoor screen.", "App not ringing: allow notifications on your phone."], "/help.html", "Help centre"],
-  other: [["Check the power first.", "Send us a photo or short video of the problem on WhatsApp."], "/help.html", "Help centre"]
+  other: [["Check the power first.", "Send us a photo or short video of the problem by email."], "/help.html", "Help centre"]
 };
 const fmt = ms => new Date(ms).toLocaleDateString(B.ar() ? "ar-AE" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
 function addMonths(ms, m) { const d = new Date(ms); d.setMonth(d.getMonth() + m); return d.getTime(); }
@@ -118,8 +118,8 @@ function show(s) {
   $("c-plan").textContent = s.plan || t("No plan");
   $("c-id").textContent = s.id;
   const label = (s.title || t(ty[0])) + " (" + s.id + ")";
-  $("a-prob").href = B.wa(t("Hi Queen Tech, I have a problem with my system:") + " " + label + "\\n" + t("Problem:") + " ");
-  $("a-visit").href = B.wa(t("Hi Queen Tech, I'd like to book a service visit for my system:") + " " + label);
+  $("a-prob").href = B.email(t("Hi Queen Tech, I have a problem with my system:") + " " + label + "\\n" + t("Problem:") + " ", "support");
+  $("a-visit").href = B.email(t("Hi Queen Tech, I'd like to book a service visit for my system:") + " " + label);
   $("c-log").innerHTML = (s.log || []).slice().sort((a, b) => b.at - a.at).map(x => '<li><b>' + B.esc(t(x.note)) + '</b><time>' + B.esc(fmt(x.at)) + '</time></li>').join("");
   const tp = TIPS[s.type] || TIPS.other;
   $("tips").innerHTML = tp[0].map(x => "<li>" + B.esc(t(x)) + "</li>").join("");
@@ -130,14 +130,14 @@ function show(s) {
 async function load(raw) {
   const id = cleanId(raw); $("err").textContent = "";
   if (!id) { $("err").textContent = t("Please type the 10-letter ID under the QR code."); return; }
-  if (!enabled) { $("err").textContent = t("System cards are not available right now. Please message us on WhatsApp."); return; }
+  if (!enabled) { $("err").textContent = t("System cards are not available right now. Please message us by email."); return; }
   $("err").textContent = t("Opening…");
   try {
     const s = await getSystem(id);
-    if (!s) { $("err").textContent = t("We couldn't find this ID. Check it, or message us on WhatsApp."); return; }
+    if (!s) { $("err").textContent = t("We couldn't find this ID. Check it, or message us by email."); return; }
     $("err").textContent = ""; show(s);
     history.replaceState(null, "", "?id=" + id);
-  } catch (e) { $("err").textContent = t("System cards are not available right now. Please message us on WhatsApp."); }
+  } catch (e) { $("err").textContent = t("System cards are not available right now. Please message us by email."); }
 }
 $("f").addEventListener("submit", e => { e.preventDefault(); load($("i").value); });
 let id0 = new URLSearchParams(location.search).get("id");
@@ -148,4 +148,4 @@ if (id0) { $("i").value = id0; load(id0); }
 
 page("system", "System Card: Warranty, Service History &amp; Support | Queen Tech",
      "Scan the Queen Tech sticker on your CCTV recorder, access panel or barrier to see the warranty, next service and history, and report a problem in a tap.",
-     "Queen Tech system card", "System card", ("https://wa.me/971557971520", "WhatsApp"), BODY, SCRIPT)
+     "Queen Tech system card", "System card", ("mailto:customercare@qts.ae", "Email us"), BODY, SCRIPT)

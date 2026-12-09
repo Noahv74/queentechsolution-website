@@ -22,7 +22,7 @@ BODY = '''
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="tag">Every visit</span><h2>What we check</h2><p>A full checklist on every visit. You get a short report on WhatsApp after each one, with photos of anything that needs attention.</p></div>
+    <div class="sec-head"><span class="tag">Every visit</span><h2>What we check</h2><p>A full checklist on every visit. You get a short report by email after each one, with photos of anything that needs attention.</p></div>
     <div class="checks">''' + CK + '''</div>
   </section>
 
@@ -36,7 +36,7 @@ BODY = '''
     <div class="bk">
       <form class="block" id="f" novalidate>
         <h2><span class="n">1</span> Schedule your visits</h2>
-        <p>Tell us about your system. We confirm the plan, the price and the first visit date on WhatsApp.</p>
+        <p>Tell us about your system. We confirm the plan, the price and the first visit date by email.</p>
         <div class="field"><label>Plan</label><div class="opts" id="plan" role="group" aria-label="Plan"></div></div>
         <div class="two">
           <div class="field"><label for="cams">Number of cameras</label><input id="cams" type="number" min="1" max="200" value="8" inputmode="numeric"></div>
@@ -57,10 +57,10 @@ BODY = '''
         <h2 style="margin-top:20px"><span class="n">2</span> Your details</h2>
         <div class="two">
           <div class="field"><label for="name">Your name</label><input id="name" maxlength="70" autocomplete="name"></div>
-          <div class="field"><label for="phone">Mobile / WhatsApp</label><input id="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="05X XXX XXXX"></div>
+          <div class="field"><label for="phone">Mobile</label><input id="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="05X XXX XXXX"></div>
         </div>
         <div class="field"><label for="area">Area</label><input id="area" maxlength="75" placeholder="e.g. Business Bay, Al Barsha, Khalifa City"></div>
-        <button class="btn btn-wa submit" type="submit">Send on WhatsApp</button>
+        <button class="btn btn-wa submit" type="submit">Send by email</button>
         <div class="err" id="err" role="alert"></div>
       </form>
       <aside class="side">
@@ -105,7 +105,7 @@ SCRIPT = '''
   var FEATS = {
     standard: ["4 scheduled preventive visits a year", "Lens cleaning, view-angle check and firmware updates", "Fault response within 48 working hours", "Phone and remote support in working hours", "Parts and loaner devices priced separately"],
     pro: ["6 scheduled preventive visits a year", "Network room and UPS check on every visit", "Emergency fault response within 24 hours", "Loaner NVR or switch if yours fails, so recording continues", "Extended remote support", "15% off parts"],
-    enterprise: ["Monthly visits (12 a year) with a status report for every camera and network room", "Same-Day emergency response within Dubai; Next Business Day for Abu Dhabi (for requests logged before 12 PM)", "Immediate loaner devices (QuickSwap) for critical components", "Dedicated account manager", "Direct WhatsApp emergency line"]
+    enterprise: ["Monthly visits (12 a year) with a status report for every camera and network room", "Same-Day emergency response within Dubai; Next Business Day for Abu Dhabi (for requests logged before 12 PM)", "Immediate loaner devices (QuickSwap) for critical components", "Dedicated account manager", "Dedicated emergency support email"]
   };
   var SHOW = P.approved || P.careApproved;
   var tiers = P.care || [];
@@ -141,7 +141,7 @@ SCRIPT = '''
       $("area").value.trim() ? t("Area") + ": " + $("area").value.trim() : ""
     ].filter(Boolean);
     if (window.qtTrack) qtTrack("lead_form", { form: "care_plan" });
-    window.open(B.wa(L.join("\\n")), "_blank", "noopener");
+    location.href = B.email(L.join("\\n"));
   });
 })();
 </script>

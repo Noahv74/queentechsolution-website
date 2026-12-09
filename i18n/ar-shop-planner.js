@@ -12,6 +12,6 @@ QT_AR.add({
   "Need more than cameras?":"محتاج أكتر من كاميرات؟","Plan doors and barriers with the access planner, or get a full price for your place.":"خطّط الأبواب والبوابات بمخطط الدخول، أو اعرف السعر الكامل لمكانك.",
   "Access planner":"مخطط الدخول","Price check":"حساب السعر",
   "Queen Tech Solutions ·":"كوين تك للحلول التقنية ·","Home":"الرئيسية","Camera planner":"مخطط الكاميرات","Contact":"تواصل معنا",
-  "Open every day 10am–10pm · Urgent: +971 55 797 1520":"مفتوحين كل يوم 10 ص – 10 م · للطوارئ: +971 55 797 1520",
+  "Open every day 10am–10pm":"مفتوحين كل يوم 10 ص – 10 م · للطوارئ: customercare@qts.ae",
   "Shop floor plan with cameras":"مخطط المحل والكاميرات"
 });

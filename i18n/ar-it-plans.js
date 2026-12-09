@@ -10,7 +10,7 @@ QT_AR.add({
   "Priced by the number of people using computers in your office. Move up or down any month as your team changes.":"السعر حسب عدد الأشخاص الذين يستخدمون الكمبيوتر في مكتبك. انتقل لباقة أعلى أو أقل في أي شهر حسب حجم فريقك.",
   "Side by side":"مقارنة","What's included":"ما المشمول","What you get":"ما تحصل عليه",
   "Starter":"الأساسية","Business":"الأعمال","Pro":"الاحترافية","Price":"السعر",
-  "Help by WhatsApp, phone and remote screen":"مساعدة عبر واتساب والهاتف والتحكم عن بُعد",
+  "Help by email and remote screen":"مساعدة بالبريد الإلكتروني والهاتف والتحكم عن بُعد",
   "Response time in working hours":"وقت الاستجابة خلال ساعات العمل","Next day":"اليوم التالي","Same day":"نفس اليوم","Within 2 hours":"خلال ساعتين",
   "On-site visits each month":"زيارات ميدانية كل شهر","PC and laptop health check":"فحص الكمبيوترات واللابتوبات",
   "Windows, Office and security updates":"تحديثات الويندوز والأوفيس والحماية","Antivirus set up and watched":"تثبيت مضاد الفيروسات ومتابعته",

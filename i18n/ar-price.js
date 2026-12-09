@@ -100,7 +100,7 @@ QT_AR.add({
   "2MP Full HD cameras":"كاميرات 2MP بدقة Full HD","4MP sharp cameras":"كاميرات 4MP عالية الوضوح","4MP, colour at night outside":"4MP، ألوان ليلاً في الخارج",
   "Estimates for the equipment and installation below. Tap one to see its full list.":"تقديرات للمعدات والتركيب بالأسفل. اضغط على أي خيار لعرض قائمته كاملة.",
   "Estimated total":"الإجمالي التقديري","Items in this list":"عدد العناصر في القائمة",
-  "Book this on WhatsApp":"احجز عبر واتساب","Send list on WhatsApp":"أرسل القائمة عبر واتساب","Include tools checklist":"تضمين قائمة العدّة",
+  "Book this by email":"احجز بالبريد الإلكتروني","Send list by email":"أرسل القائمة بالبريد الإلكتروني","Include tools checklist":"تضمين قائمة العدّة",
   "Equipment":"المعدات","Hardware needed":"الأجهزة المطلوبة","Installation by Queen Tech":"التركيب من كوين تك",
   "Tools & consumables":"العدّة والمستهلكات","optional":"اختياري",
   "Lowest price we found online. Tap a shop to buy. Change, remove or add items as needed.":"أقل سعر وجدناه على الإنترنت. اضغط على اسم المتجر للشراء. يمكنك تعديل العناصر أو حذفها أو إضافة غيرها حسب الحاجة.",

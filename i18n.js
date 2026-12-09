@@ -27,7 +27,7 @@
     APP=sessionStorage.getItem("qt-app")==="1"||matchMedia("(display-mode: standalone)").matches;
   }catch(e){}
   /* Analytics (Google Analytics 4). Off until a Measurement ID is pasted below, e.g. "G-ABC123XYZ".
-     Counts page views and the clicks that bring work: WhatsApp, call, email, review, bookings and quote forms.
+     Counts page views and the clicks that bring work: email, review, bookings and quote forms.
      In Google Analytics, mark whatsapp_click, call_click, booking and lead_form as key events. */
   var GA_ID="";
   window.qtTrack=function(n,p){try{if(window.gtag)window.gtag("event",n,Object.assign({page:location.pathname},p||{}))}catch(e){}};

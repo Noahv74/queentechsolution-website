@@ -13,6 +13,6 @@ QT_AR.add({
   "Your name":"اسمك","Area":"المنطقة","Service":"الخدمة","Repair or job code":"كود الإصلاح أو الشغل","(optional)":"(اختياري)","Your review":"تقييمك",
   "Send review":"ابعت التقييم",
   "Queen Tech Solutions ·":"كوين تك للحلول التقنية ·","Home":"الرئيسية","Contact":"تواصل معنا",
-  "Open every day 10am–10pm · Urgent: +971 55 797 1520":"مفتوحين كل يوم 10 ص – 10 م · للطوارئ: +971 55 797 1520",
+  "Open every day 10am–10pm":"مفتوحين كل يوم 10 ص – 10 م · للطوارئ: customercare@qts.ae",
   "e.g. Ahmed K.":"مثلاً: أحمد ك.","e.g. Business Bay":"مثلاً: الخليج التجاري"
 });

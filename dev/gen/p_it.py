@@ -1,7 +1,7 @@
 Y = '<span class="y">✓</span>'
 N = '<span class="no">–</span>'
 ROWS = [
- ("Help by WhatsApp, phone and remote screen", Y, Y, Y),
+ ("Help by email and remote screen", Y, Y, Y),
  ("Response time in working hours", "Next day", "Same day", "Within 2 hours"),
  ("On-site visits each month", "1", "2", "4"),
  ("PC and laptop health check", Y, Y, Y),
@@ -68,10 +68,10 @@ BODY = '''
           <div class="field"><label for="company">Company</label><input id="company" maxlength="80" autocomplete="organization"></div>
         </div>
         <div class="two">
-          <div class="field"><label for="phone">Mobile / WhatsApp</label><input id="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="05X XXX XXXX"></div>
+          <div class="field"><label for="phone">Mobile</label><input id="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="05X XXX XXXX"></div>
           <div class="field"><label for="area">Office area</label><input id="area" maxlength="75" placeholder="e.g. Business Bay, JLT, Al Quoz"></div>
         </div>
-        <button class="btn btn-wa submit" type="submit">Send on WhatsApp</button>
+        <button class="btn btn-wa submit" type="submit">Send by email</button>
         <div class="err" id="err" role="alert"></div>
       </form>
       <aside class="side">
@@ -154,7 +154,7 @@ SCRIPT = '''
       $("area").value.trim() ? t("Area") + ": " + $("area").value.trim() : ""
     ].filter(Boolean);
     if (window.qtTrack) qtTrack("lead_form", { form: "it_plan" });
-    window.open(B.wa(L.join("\\n")), "_blank", "noopener");
+    location.href = B.email(L.join("\\n"));
   });
 })();
 </script>

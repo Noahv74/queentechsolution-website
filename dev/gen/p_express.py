@@ -35,7 +35,7 @@ BODY = '''
     <ol class="steps">
       <li><b>Book online</b><span>Tell us the device and the problem. It takes one minute.</span></li>
       <li><b>Visit or pickup</b><span>We come to you, or collect it from you anywhere in Dubai.</span></li>
-      <li><b>Free check and a clear quote</b><span>We find the fault and send you the price on WhatsApp. Nothing is done until you say yes.</span></li>
+      <li><b>Free check and a clear quote</b><span>We find the fault and send you the price by email. Nothing is done until you say yes.</span></li>
       <li><b>Track it live</b><span>Open your tracking page any time to see where your repair is.</span></li>
       <li><b>Ready</b><span>Collect it, or we deliver it back to you. Every repair has a warranty.</span></li>
     </ol>
@@ -71,15 +71,15 @@ BODY = '''
 
         <div class="block">
           <h2><span class="n">4</span> Your details</h2>
-          <p>We send the quote and updates to this number on WhatsApp.</p>
+          <p>Send the booking from your email account so we can reply with the quote and updates.</p>
           <div class="two">
             <div class="field"><label for="name">Your name</label><input id="name" maxlength="70" autocomplete="name" required></div>
-            <div class="field"><label for="phone">Mobile / WhatsApp</label><input id="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="05X XXX XXXX" required></div>
+            <div class="field"><label for="phone">Mobile</label><input id="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="05X XXX XXXX" required></div>
           </div>
           <div class="field"><label for="area" id="area-l">Area in Dubai (optional)</label><input id="area" maxlength="75" autocomplete="street-address" placeholder="e.g. Business Bay, JLT, Al Barsha"></div>
           <button class="btn btn-gold submit" id="go" type="submit">Book my repair</button>
           <div class="err" id="err" role="alert"></div>
-          <p class="fine">Your name and number are only used for this repair. Your tracking page shows the device and status only, never your name or number.</p>
+          <p class="fine">We use your contact details for this repair. Your tracking page shows the device and status only, never your name or number.</p>
         </div>
       </form>
 
@@ -88,9 +88,9 @@ BODY = '''
           <span class="tag">Booked</span>
           <div>Your tracking code</div>
           <div class="code" id="code">QT-</div>
-          <p class="note" id="done-t">Last step: send your booking to us on WhatsApp so we can confirm the time.</p>
+          <p class="note" id="done-t">Last step: send your booking to us by email so we can confirm the time.</p>
           <div class="acts">
-            <a class="btn btn-wa" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="btn btn-wa" id="wa" href="#" target="_blank" rel="noopener">Send by email</a>
             <a class="btn btn-line" id="trk" href="/track.html">Open tracking page</a>
           </div>
           <p class="note" id="done-s">Save this code. You can open your tracking page any time from the menu: Services → Track a repair.</p>
@@ -135,7 +135,7 @@ BODY = '''
   <section class="sec" style="border-bottom:0">
     <div class="cta-box">
       <div><h2>Need it today?</h2><p>Message us now. If it's a quick fix, we can often do it on the same day at your place.</p></div>
-      <div class="acts"><a class="btn btn-wa" href="https://wa.me/971557971520?text=Hi%20Queen%20Tech%2C%20I%20need%20an%20urgent%20repair" target="_blank" rel="noopener">WhatsApp us</a><a class="btn btn-line" href="tel:+971557971520">Call +971 55 797 1520</a><span class="addr">Dubai and Abu Dhabi · 10 am – 10 pm daily</span></div>
+      <div class="acts"><a class="btn btn-wa" href="mailto:sales@queentechsolution.info?subject=Queen%20Tech%20enquiry&body=Hi%20Queen%20Tech%2C%20I%20need%20an%20urgent%20repair">Email us</a><span class="addr">Dubai and Abu Dhabi · 10 am – 10 pm daily</span></div>
     </div>
   </section>
 '''
@@ -227,15 +227,15 @@ $("f").addEventListener("submit", async e => {
     $("area").value.trim() ? t("Area") + ": " + $("area").value.trim() : "",
     link ? t("Track") + ": " + link : ""
   ].filter(Boolean);
-  $("wa").href = B.wa(lines.join("\\n"));
+  $("wa").href = B.email(lines.join("\\n"));
   const done = $("done");
   if (code) {
     $("code").textContent = code; $("code").hidden = false; $("trk").href = "/track.html?c=" + code; $("trk").hidden = false; $("done-s").hidden = false;
     try { localStorage.setItem("qt-last-repair", code); } catch (e) {}
-    $("done-t").textContent = t("Last step: send your booking to us on WhatsApp so we can confirm the time.");
+    $("done-t").textContent = t("Last step: send your booking to us by email so we can confirm the time.");
   } else {
     $("code").hidden = true; $("trk").hidden = true; $("done-s").hidden = true;
-    $("done-t").textContent = t("Send your booking to us on WhatsApp. We'll confirm the time and send your tracking code.");
+    $("done-t").textContent = t("Send your booking to us by email. We'll confirm the time and send your tracking code.");
   }
   done.hidden = false;
   if (window.qtTrack) qtTrack("booking", { form: "expressfix", service, online: code ? "yes" : "no" });

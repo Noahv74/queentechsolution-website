@@ -9,19 +9,19 @@
   } catch (e) {}
   var ar = document.documentElement.lang === "ar" || q.get("lang") === "ar";
   var L = ar ? {
-    go: "جاري التحويل لصفحة الدفع…", nf: "مش لاقيين الكود ده. اتأكد منه أو كلمنا على واتساب.", nq: "لسه مفيش سعر للإصلاح ده. هنبعتلك السعر الأول.",
+    go: "جاري التحويل لصفحة الدفع…", nf: "مش لاقيين الكود ده. اتأكد منه أو كلمنا بالبريد الإلكتروني.", nq: "لسه مفيش سعر للإصلاح ده. هنبعتلك السعر الأول.",
     col: "الجهاز ده اتسلّم خلاص.", amt: "اكتب مبلغ صحيح (أقل حاجة 2 درهم).", name: "اكتب اسمك أو اسم الشركة.", code: "اكتب كود الإصلاح زي QT-AB12-CD34.",
-    lim: "محاولات كتير. جرب بعد شوية.", err: "حصلت مشكلة. جرب تاني أو كلمنا على واتساب.",
+    lim: "محاولات كتير. جرب بعد شوية.", err: "حصلت مشكلة. جرب تاني أو كلمنا بالبريد الإلكتروني.",
     okH: "تم الدفع ✓", okP: "وصلنا المبلغ. شكراً لك! هيوصلك إيصال من Ziina.", penH: "الدفع تحت المراجعة", penP: "العملية لسه بتتم. حدّث الصفحة بعد دقيقة.",
     badH: "الدفع ما تمش", badP: "ما اتخصمش أي مبلغ. تقدر تجرب تاني.", canH: "إلغاء الدفع", canP: "ما اتخصمش أي مبلغ.",
-    wa: "ابعت تأكيد على واتساب", again: "جرّب تاني", trk: "تابع الإصلاح", aed: "درهم"
+    wa: "ابعت تأكيد بالبريد الإلكتروني", again: "جرّب تاني", trk: "تابع الإصلاح", aed: "درهم"
   } : {
-    go: "Taking you to the payment page…", nf: "We couldn't find that code. Check it, or message us on WhatsApp.", nq: "There's no price for this repair yet. We'll send it to you first.",
+    go: "Taking you to the payment page…", nf: "We couldn't find that code. Check it, or message us by email.", nq: "There's no price for this repair yet. We'll send it to you first.",
     col: "This device was already collected.", amt: "Enter a valid amount (minimum AED 2).", name: "Enter your name or company.", code: "Enter your repair code, like QT-AB12-CD34.",
-    lim: "Too many tries. Please wait a little.", err: "Something went wrong. Try again or message us on WhatsApp.",
+    lim: "Too many tries. Please wait a little.", err: "Something went wrong. Try again or message us by email.",
     okH: "Payment received ✓", okP: "Thank you! Ziina will send you a receipt.", penH: "Payment processing", penP: "Your payment is still being processed. Refresh this page in a minute.",
     badH: "Payment didn't go through", badP: "No money was taken. You can try again.", canH: "Payment cancelled", canP: "No money was taken.",
-    wa: "Send confirmation on WhatsApp", again: "Try again", trk: "Track my repair", aed: "AED"
+    wa: "Send confirmation by email", again: "Try again", trk: "Track my repair", aed: "AED"
   };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -77,7 +77,7 @@
         $("paybox").hidden = true;
         var text = (ar ? "أهلاً كوين تك، دفعت أونلاين " : "Hi Queen Tech, I paid online ") + money(d.aed) + " – " + (d.message || "") + " (Ziina " + id + ")";
         show("ok", L.okH, L.okP + " " + money(d.aed) + (d.message ? " · " + d.message : "") + (d.test ? " · TEST" : ""),
-          '<div class="row" style="margin-top:12px"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/971557971520?text=' + encodeURIComponent(text) + '">' + esc(L.wa) + "</a>" + trk + "</div>");
+          '<div class="row" style="margin-top:12px"><a class="btn btn-wa" target="_blank" rel="noopener" href="mailto:customercare@qts.ae' + encodeURIComponent(text) + '">' + esc(L.wa) + "</a>" + trk + "</div>");
         if (window.qtTrack) qtTrack("purchase", { value: d.aed, currency: "AED", transaction_id: id });
       } else if (d.status === "failed" || d.status === "canceled") show("bad", L.badH, L.badP);
       else if (d.status) show("", L.penH, L.penP, trk ? '<div class="row" style="margin-top:12px">' + trk + "</div>" : "");

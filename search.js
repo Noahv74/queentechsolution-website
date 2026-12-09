@@ -6,7 +6,6 @@
   "use strict";
   if (window.QT_SEARCH) return;
   var AR = (window.QT_LANG || document.documentElement.lang) === "ar";
-  var WA = "971557971520";
   function L(en, ar) { return AR ? ar : en; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
@@ -87,9 +86,9 @@
     ["contact", "FAQ", "الأسئلة الشائعة", "/contact.html#faq", "Common questions", "أسئلة متكررة", "faq questions warranty payment اسئله ضمان دفع"],
     ["contact", "Areas: Dubai & Abu Dhabi", "المناطق: دبي وأبوظبي", "/contact.html#areas", "Where we work", "المناطق اللي بنشتغل فيها", "areas dubai abu dhabi sharjah location مناطق دبي ابوظبي"],
     ["contact", "Review us on Google", "قيّمنا على جوجل", "https://g.page/r/CXPWAzSYn864ECE/review", "Tell others about your experience", "قول رأيك للناس", "review rating stars google تقييم"],
-    ["contact", "Opening hours: every day 10am–10pm", "مواعيد العمل: كل يوم 10 ص – 10 م", "/contact.html", "Urgent help outside hours: call +971 55 797 1520", "للحالات العاجلة برّه المواعيد: اتصل +971 55 797 1520", "hours opening open close time today working مواعيد ساعات مفتوحين بتفتحوا امتى"],
+    ["contact", "Opening hours: every day 10am–10pm", "مواعيد العمل: كل يوم 10 ص – 10 م", "/contact.html", "customercare@qts.ae", "customercare@qts.ae", "hours opening open close time today working مواعيد ساعات مفتوحين بتفتحوا امتى"],
     ["contact", "Track my repair (FixTrack)", "تابع إصلاح جهازي (FixTrack)", "/track.html", "Received · Diagnosing · Approval · Repairing · Ready", "استلام · فحص · موافقة · إصلاح · جاهز", "track repair status order code fixtrack where is my laptop phone ready تتبع تابع حالة الاصلاح جهازي جاهز كود"],
-    ["contact", "WhatsApp us", "كلمنا واتساب", "https://wa.me/" + WA, "+971 55 797 1520", "+971 55 797 1520", "whatsapp phone call number واتساب رقم تلفون"],
+    ["contact", "Email us", "راسلنا بالبريد الإلكتروني", "mailto:customercare@qts.ae", "customercare@qts.ae", "customercare@qts.ae", "email customer care support البريد خدمة العملاء"],
     ["tool", "CCTV Camera Planner for Villas, Shops, Offices & Warehouses", "مخطط كاميرات المراقبة للفلل والمحلات والمكاتب والمستودعات", "/planner.html", "How many cameras, which NVR, how many TB", "كام كاميرا، أنهي NVR، وكام تيرا", "planner plan cameras how many nvr storage tb villa shop office warehouse مخطط تخطيط كام كاميرا هارد تيرا"],
     ["gamer", "Game Error Rescue: Vanguard, EasyAntiCheat, DirectX, FPS & Controller Fixes", "إنقاذ أخطاء الألعاب: حلول Vanguard وEasyAntiCheat وDirectX والـFPS ويد التحكم", "/rescue.html", "Fix game errors yourself, step by step", "حل أخطاء الألعاب بنفسك خطوة بخطوة", "game error rescue crash fix vanguard eac anticheat directx dll fps ping controller خطا لعبه بتقفل"],
     ["svc", "CCTV Installation in Dubai", "تركيب كاميرات المراقبة في دبي", "/cctv-installation-dubai.html", "Villas, shops, offices, warehouses", "فلل ومحلات ومكاتب ومستودعات", "cctv camera installation dubai تركيب كاميرات دبي"],
@@ -363,7 +362,7 @@
     h = items.map(function (it, i) { return row(it, q, i); }).join("");
     if (!items.length) h = '<li class="qs-h">' + esc(L("No matches. Try another word, or ask us:", "مفيش نتايج. جرّب كلمة تانية، أو اسألنا:")) + "</li>";
     var n = items.length;
-    h += '<li role="option" id="qs-o' + n + '" aria-selected="' + (n === 0 ? "true" : "false") + '"><a data-u="1" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent(L("Hello Queen Tech, I'm looking for: ", "مرحباً كوين تك، بدوّر على: ") + q.trim()) + '"><span class="g" style="color:var(--net,#12805C);border-color:rgba(143,198,163,.5)">WhatsApp</span><b>' + esc(L("Ask us about “" + q.trim() + "”", "اسألنا عن «" + q.trim() + "»")) + "</b><small>" + esc(L("We reply on WhatsApp", "بنرد على واتساب")) + "</small></a></li>";
+    h += '<li role="option" id="qs-o' + n + '" aria-selected="' + (n === 0 ? "true" : "false") + '"><a data-u="1" target="_blank" rel="noopener" href="mailto:customercare@qts.ae?subject=Queen%20Tech%20support&body=' + encodeURIComponent(L("Hello Queen Tech, I'm looking for: ", "مرحباً كوين تك، بدوّر على: ") + q.trim()) + '"><span class="g" style="color:var(--net,#12805C);border-color:rgba(143,198,163,.5)">WhatsApp</span><b>' + esc(L("Ask us about “" + q.trim() + "”", "اسألنا عن «" + q.trim() + "»")) + "</b><small>" + esc(L("We reply by email", "بنرد بالبريد الإلكتروني")) + "</small></a></li>";
     list.innerHTML = h;
     if (n) { sel = 0; inp.setAttribute("aria-activedescendant", "qs-o0"); } else sel = 0;
   }

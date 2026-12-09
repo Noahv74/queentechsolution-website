@@ -20,8 +20,15 @@
 .delivery { min-height: calc(100vh - 160px); padding-block-end: 48px }
 .delivery-form { max-width: 520px; margin-block: 18px }
 .delivery-form label { display: block; font-weight: 700; margin-block-end: 5px }
+.lookup-choice { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; border: 0 }
+.lookup-choice legend { margin-block-end: 8px; font-weight: 700 }
+.lookup-choice label { display: flex; align-items: center; gap: 8px; margin: 0; border: 1px solid var(--line-2); border-radius: 4px; padding: 8px 12px; cursor: pointer }
+.lookup-choice input { accent-color: var(--gold) }
+.lookup-panel { margin: 0; padding: 0; border: 0 }
+.lookup-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 8px; margin-block-end: 12px }
+.lookup-names input, .lookup input { width: 100%; min-width: 0; border: 1px solid var(--line-2); border-radius: 4px; padding: 12px; color: var(--ink); background: var(--bg); font: inherit }
 .lookup { display: flex; flex-wrap: wrap; gap: 8px }
-.lookup input { flex: 1 1 200px; min-width: 0; border: 1px solid var(--line-2); border-radius: 4px; padding: 12px; color: var(--ink); background: var(--bg); font: 600 1rem var(--f-mono); text-transform: uppercase }
+.lookup input { flex: 1 1 200px; width: auto; font: 600 1rem var(--f-mono); text-transform: uppercase }
 .delivery-result { max-width: 520px; margin-block: 12px; border-inline-start: 4px solid var(--gold) }
 .delivery-result[data-state="arrived"] { border-inline-start-color: var(--net); background: var(--net-soft) }
 .delivery-result h2 { font-size: clamp(1.65rem, 5vw, 2.5rem); margin-block-end: 8px }
@@ -62,14 +69,32 @@
 <main class="wrap delivery">
   <section class="phead">
     <h1>Delivery status</h1>
-    <p class="lede">Enter your shipment code to check your delivery status.</p>
+    <p class="lede">Choose what you want to track.</p>
   </section>
   <form class="delivery-form" id="lookup" autocomplete="off">
-    <label for="shipment-code">Shipment code</label>
-    <div class="lookup">
-      <input id="shipment-code" dir="ltr" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="QT-SHP-188312" maxlength="20" required>
-      <button class="btn btn-gold" type="submit">Check status</button>
-    </div>
+    <fieldset class="lookup-choice">
+      <legend>Tracking type</legend>
+      <label><input id="type-shipment" name="lookup-type" type="radio" value="shipment"> Shipment</label>
+      <label><input id="type-repair" name="lookup-type" type="radio" value="repair"> Repair</label>
+    </fieldset>
+    <fieldset class="lookup-panel" id="shipment-lookup" aria-label="Shipment lookup" hidden disabled>
+      <div class="lookup-names">
+        <div><label for="given-name">First name</label><input id="given-name" autocomplete="given-name" maxlength="80" required></div>
+        <div><label for="family-name">Last name</label><input id="family-name" autocomplete="family-name" maxlength="80" required></div>
+      </div>
+      <label for="shipment-code">Shipment code</label>
+      <div class="lookup">
+        <input id="shipment-code" dir="ltr" autocapitalize="characters" spellcheck="false" placeholder="QT-SHP-000000" maxlength="20" required>
+        <button class="btn btn-gold" type="submit">Check status</button>
+      </div>
+    </fieldset>
+    <fieldset class="lookup-panel" id="repair-lookup" aria-label="Repair lookup" hidden disabled>
+      <label for="repair-code">Repair code</label>
+      <div class="lookup">
+        <input id="repair-code" dir="ltr" autocapitalize="characters" spellcheck="false" placeholder="QT-XXXX-XXXX" maxlength="20" required>
+        <button class="btn btn-gold" type="submit">Check status</button>
+      </div>
+    </fieldset>
   </form>
   <div role="status" aria-atomic="true">
     <p id="feedback"></p>
@@ -109,7 +134,10 @@
       <p id="updated" hidden><span>Last courier update</span> <time id="updated-time"></time></p>
     </section>
   </div>
-  <p class="delivery-help"><a href="https://wa.me/971557971520" target="_blank" rel="noopener">Need help? Message us on WhatsApp</a></p>
+  <p class="delivery-help"><strong>Need help?</strong><br>
+    <a href="mailto:customercare@qts.ae" dir="ltr">customercare@qts.ae</a><br>
+    <a href="mailto:sales@queentechsolution.info" dir="ltr">sales@queentechsolution.info</a>
+  </p>
 </main>
 <footer class="pfoot wrap">Queen Tech Solutions</footer>
 <script type="module">
@@ -183,24 +211,52 @@ function showStatus(repair) {
   $("result").hidden = false;
 }
 
-async function check(raw, manual = false) {
-  const input = String(raw || "").trim().toUpperCase();
-  const shipmentCode = /^QT-SHP-[0-9]{6}$/.test(input) ? input : null;
-  const code = shipmentCode || cleanCode(input);
+const shipmentPattern = /^QT-SHP-[0-9]{6}$/;
+
+function resetLookup() {
+  requestId++;
+  activeCode = null;
+  checking = false;
+  $("repair-link").hidden = true;
+  showMessage("");
+}
+
+function selectType(type) {
+  $("type-shipment").checked = type === "shipment";
+  $("type-repair").checked = type === "repair";
+  $("shipment-lookup").hidden = $("shipment-lookup").disabled = type !== "shipment";
+  $("repair-lookup").hidden = $("repair-lookup").disabled = type !== "repair";
+  if (type === "repair") {
+    $("given-name").value = "";
+    $("family-name").value = "";
+  }
+  resetLookup();
+}
+
+function checkShipment() {
+  if (!$("given-name").value.trim() || !$("family-name").value.trim()) {
+    showMessage("Enter your first and last name to check your shipment.");
+    return;
+  }
+  const code = $("shipment-code").value.trim().toUpperCase();
+  if (!shipmentPattern.test(code)) {
+    showMessage("Enter a shipment code in the format QT-SHP-000000.");
+    return;
+  }
+  routeLinks(code);
+  if (code === exampleCode) showExample();
+  else showMessage("We couldn’t find that shipment code. Check the details Queen Tech sent you.");
+}
+
+async function checkRepair(raw, manual = false) {
+  const code = cleanCode(raw);
   if (!manual && (!code || checking || document.hidden)) return;
   const id = ++requestId;
   activeCode = code;
-  checking = !!code && !shipmentCode;
+  checking = !!code;
   if (manual) routeLinks(code);
   if (!code) {
-    showMessage("Enter a shipment code in the format QT-SHP-188312.");
-    return;
-  }
-  if (shipmentCode) {
-    activeCode = null;
-    displayed = "";
-    if (shipmentCode === exampleCode) showExample();
-    else showMessage("We couldn’t find that shipment code. Check the details Queen Tech sent you.");
+    showMessage("Enter a repair code in the format QT-XXXX-XXXX.");
     return;
   }
   if (manual) showMessage("Checking delivery status…");
@@ -210,7 +266,7 @@ async function check(raw, manual = false) {
     if (repair) showStatus(repair);
     else {
       activeCode = null;
-      showMessage("We couldn’t find that shipment code. Check the details Queen Tech sent you.");
+      showMessage("We couldn’t find that repair code. Check the details Queen Tech sent you.");
     }
   } catch (error) {
     if (id === requestId) showMessage("Delivery status is temporarily unavailable. Please try again.");
@@ -219,16 +275,29 @@ async function check(raw, manual = false) {
   }
 }
 
+$("lookup").addEventListener("change", event => {
+  if (event.target.name !== "lookup-type") return;
+  selectType(event.target.value);
+  routeLinks(null);
+});
+$("lookup").addEventListener("input", event => {
+  if (event.target.name !== "lookup-type") resetLookup();
+});
 $("lookup").addEventListener("submit", event => {
   event.preventDefault();
-  check($("shipment-code").value, true);
+  if ($("type-shipment").checked) checkShipment();
+  else if ($("type-repair").checked) checkRepair($("repair-code").value, true);
 });
-setInterval(() => check(activeCode), 30000);
-document.addEventListener("visibilitychange", () => check(activeCode));
-const initialCode = params.get("c");
-if (initialCode) {
+setInterval(() => checkRepair(activeCode), 30000);
+document.addEventListener("visibilitychange", () => checkRepair(activeCode));
+
+const initialCode = params.get("c")?.trim().toUpperCase();
+if (initialCode?.startsWith("QT-SHP-")) {
+  selectType("shipment");
   $("shipment-code").value = initialCode;
-  check(initialCode, true);
+} else if (initialCode) {
+  selectType("repair");
+  $("repair-code").value = initialCode;
 }
 </script>
 </body>

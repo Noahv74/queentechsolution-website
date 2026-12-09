@@ -45,7 +45,7 @@ BODY = '''
     <div class="bk">
       <form class="block" id="f" novalidate>
         <h2><span class="n">1</span>Your place</h2>
-        <p>We confirm the visit time and price on WhatsApp.</p>
+        <p>We confirm the visit time and price by email.</p>
         <div class="field"><label>Size</label><div class="opts wide" id="size" role="group" aria-label="Size"></div></div>
         <div class="two">
           <div class="field"><label for="prop">Property</label><select id="prop"><option>Apartment</option><option>Villa</option><option>Office</option><option>Shop or restaurant</option><option>Warehouse</option><option>Hotel or building</option></select></div>
@@ -68,10 +68,10 @@ BODY = '''
         <h2 style="margin-top:20px"><span class="n">2</span>Your details</h2>
         <div class="two">
           <div class="field"><label for="name">Your name</label><input id="name" maxlength="70" autocomplete="name"></div>
-          <div class="field"><label for="phone">Mobile / WhatsApp</label><input id="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="05X XXX XXXX"></div>
+          <div class="field"><label for="phone">Mobile</label><input id="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="05X XXX XXXX"></div>
         </div>
         <div class="field"><label for="area">Area</label><input id="area" maxlength="75" placeholder="e.g. Dubai Hills, JVC, Al Reem Island"></div>
-        <button class="btn btn-wa submit" type="submit">Send on WhatsApp</button>
+        <button class="btn btn-wa submit" type="submit">Send by email</button>
         <div class="err" id="err" role="alert"></div>
       </form>
       <aside class="side">
@@ -152,7 +152,7 @@ SCRIPT = '''
       $("area").value.trim() ? t("Area") + ": " + $("area").value.trim() : ""
     ].filter(Boolean);
     if (window.qtTrack) qtTrack("lead_form", { form: "wifi_check" });
-    window.open(B.wa(L.join("\\n")), "_blank", "noopener");
+    location.href = B.email(L.join("\\n"));
   });
 })();
 </script>
