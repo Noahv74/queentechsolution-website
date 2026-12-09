@@ -36,10 +36,12 @@
 .shipment-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px 16px; margin: 12px 0 0 }
 .shipment-facts dt { color: var(--muted); font-size: .82rem }
 .shipment-facts dd { margin: 0; font-weight: 600 }
-.shipment-progress { position: relative; margin-block: 28px 16px }
+.shipment-progress { position: relative; margin-block: 54px 16px }
+.shipment-progress .shipment-estimate { position: absolute; inset-inline: 12.5%; inset-block-start: -48px; width: fit-content; margin: 0 auto; padding: 3px 8px; border: 1px solid var(--line-2); border-radius: 4px; color: var(--muted); background: var(--bg); font-size: .75rem; line-height: 1.25; text-align: center }
 .shipment-route { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; text-align: center }
 .shipment-route::before { content: ""; position: absolute; inset-inline: 12.5%; inset-block-start: 13px; height: 2px; background: var(--line-2) }
 .shipment-route li { position: relative; display: grid; justify-items: center; gap: 8px; padding-inline: 3px; color: var(--muted); font-size: .8rem; line-height: 1.3; text-wrap: balance }
+.shipment-route li::before { content: none }
 .shipment-stop { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--line-2); border-radius: 50%; background: var(--bg); font-weight: 700 }
 .shipment-route [aria-current="step"] { font-weight: 700; color: var(--ink) }
 .shipment-route [aria-current="step"] .shipment-stop { border-color: var(--gold); color: var(--gold) }
@@ -103,6 +105,7 @@
       <h2 id="status"></h2>
       <p id="detail"></p>
       <div class="shipment-progress" id="shipment-progress" hidden>
+        <p class="shipment-estimate">Est. 5 working days</p>
         <ol class="shipment-route" aria-label="Shipment progress">
           <li><span class="shipment-stop" aria-hidden="true">✓</span><span>Prepared</span></li>
           <li aria-current="step">
@@ -129,7 +132,7 @@
         <div><dt>Destination</dt><dd>Bani Yas, Abu Dhabi, UAE</dd></div>
         <div><dt>Postal code (Onwani)</dt><dd>Pending address confirmation</dd></div>
         <div><dt>Shipment type</dt><dd>Personal</dd></div>
-        <div><dt>Estimated arrival</dt><dd>Pending carrier confirmation</dd></div>
+        <div><dt>Estimated arrival</dt><dd>Est. 5 working days</dd></div>
       </dl>
       <p id="updated" hidden><span>Last courier update</span> <time id="updated-time"></time></p>
     </section>
