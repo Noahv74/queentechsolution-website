@@ -30,20 +30,20 @@
 .shipment-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px 16px; margin: 12px 0 0 }
 .shipment-facts dt { color: var(--muted); font-size: .82rem }
 .shipment-facts dd { margin: 0; font-weight: 600 }
-.shipment-progress { position: relative; margin-block: 18px 16px }
+.shipment-progress { position: relative; margin-block: 28px 16px }
 .shipment-route { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; text-align: center }
 .shipment-route::before { content: ""; position: absolute; inset-inline: 16.67%; inset-block-start: 13px; height: 2px; background: var(--line-2) }
 .shipment-route li { position: relative; display: grid; justify-items: center; gap: 8px; color: var(--muted); font-size: .8rem; line-height: 1.3 }
 .shipment-stop { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--line-2); border-radius: 50%; background: var(--bg); font-weight: 700 }
 .shipment-route [aria-current="step"] { font-weight: 700; color: var(--ink) }
 .shipment-route [aria-current="step"] .shipment-stop { border-color: var(--gold); color: var(--gold) }
-.shipment-parcel { position: absolute; inset-inline-start: calc(50% - 7px); inset-block-start: 7px; width: 14px; height: 14px; border: 2px solid var(--gold); border-radius: 2px; background: var(--bg); animation: shipment-handoff 850ms ease-out both }
-.shipment-parcel::after { content: ""; position: absolute; inset-block-start: 0; inset-inline-start: 4px; height: 5px; border-inline-start: 2px solid var(--gold) }
+.shipment-stop svg { width: 16px; height: 16px }
+.shipment-ship { position: absolute; inset-inline-start: calc(50% - 11px); inset-block-start: -17px; width: 22px; height: 22px; color: var(--gold); pointer-events: none; animation: shipment-handoff 850ms ease-out both }
 @keyframes shipment-handoff {
-  from { inset-inline-start: calc(16.67% - 7px) }
-  to { inset-inline-start: calc(50% - 7px) }
+  from { inset-inline-start: calc(16.67% - 11px) }
+  to { inset-inline-start: calc(50% - 11px) }
 }
-@media (prefers-reduced-motion: reduce) { .shipment-parcel { animation: none } }
+@media (prefers-reduced-motion: reduce) { .shipment-ship { animation: none } }
 .delivery-help { margin-block-start: 24px }
 </style>
 </head>
@@ -82,9 +82,21 @@
       <div class="shipment-progress" id="shipment-progress" hidden>
         <ol class="shipment-route" aria-label="Shipment progress">
           <li><span class="shipment-stop" aria-hidden="true">✓</span><span>Prepared</span></li>
-          <li aria-current="step"><span class="shipment-stop" aria-hidden="true"></span><span>Handed to carrier</span></li>
+          <li aria-current="step">
+            <span class="shipment-stop" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="m5 10 2-5h10l2 5M5 17v2m14-2v2M3 14v-2a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z"/>
+                <path d="M7 13.5h1m8 0h1"/>
+              </svg>
+            </span>
+            <span>Handed to carrier</span>
+          </li>
           <li><span class="shipment-stop" aria-hidden="true"></span><span>Arrives in the UAE</span></li>
         </ol>
+        <svg class="shipment-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M9 5h6v5M12 2v3M6 12V8h12v4M4 16l-1-3 9-4 9 4-1 3"/>
+          <path d="M2 19c2 0 3-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2"/>
+        </svg>
       </div>
       <dl class="shipment-facts" id="shipment-facts" hidden>
         <div><dt>Shipment code</dt><dd><bdi>QT-SHP-188312</bdi></dd></div>
@@ -143,12 +155,6 @@ function showExample() {
   $("status").textContent = window.t("Handed to the carrier");
   $("detail").textContent = window.t("The sender handed the replacement part to the carrier in Texas.");
   $("example-label").hidden = false;
-  const parcel = document.createElement("span");
-  parcel.className = "shipment-parcel";
-  parcel.setAttribute("aria-hidden", "true");
-  const progress = $("shipment-progress");
-  progress.querySelector(".shipment-parcel")?.remove();
-  progress.appendChild(parcel);
   $("shipment-progress").hidden = false;
   $("shipment-facts").hidden = false;
   $("updated").hidden = true;
