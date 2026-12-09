@@ -19,6 +19,7 @@ QT_AR.add({
   "Prepared": "تم التجهيز",
   "Handed to carrier": "تم التسليم للناقل",
   "Arrives in the UAE": "الوصول إلى الإمارات",
+  "Delivered in the UAE": "تم التسليم إلى الوجهة داخل الإمارات",
   "Estimated arrival": "موعد الوصول المتوقع",
   "Pending carrier confirmation": "في انتظار تأكيد شركة الشحن",
   "Handed to the carrier": "تم تسليم الشحنة للناقل",
