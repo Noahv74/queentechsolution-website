@@ -26,7 +26,6 @@
 .delivery-result[data-state="arrived"] { border-inline-start-color: var(--net); background: var(--net-soft) }
 .delivery-result h2 { font-size: clamp(1.65rem, 5vw, 2.5rem); margin-block-end: 8px }
 .delivery-result p + p { margin-block-start: 6px }
-.delivery-example { margin-block-start: 8px; font-size: .9rem }
 .shipment-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px 16px; margin: 12px 0 0 }
 .shipment-facts dt { color: var(--muted); font-size: .82rem }
 .shipment-facts dd { margin: 0; font-weight: 600 }
@@ -72,7 +71,6 @@
       <button class="btn btn-gold" type="submit">Check status</button>
     </div>
   </form>
-  <p class="delivery-example"><a href="/delivery.html?c=QT-SHP-188312" id="example-link">Try an example shipment</a></p>
   <div role="status" aria-atomic="true">
     <p id="feedback"></p>
     <section class="card delivery-result" id="result" hidden>
@@ -226,7 +224,6 @@ $("lookup").addEventListener("submit", event => {
 });
 setInterval(() => check(activeCode), 30000);
 document.addEventListener("visibilitychange", () => check(activeCode));
-$("example-link").href = "/delivery.html?c=" + exampleCode + lang;
 const initialCode = params.get("c");
 if (initialCode) {
   $("shipment-code").value = initialCode;
