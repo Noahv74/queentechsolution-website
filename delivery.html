@@ -30,6 +30,20 @@
 .shipment-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px 16px; margin: 12px 0 0 }
 .shipment-facts dt { color: var(--muted); font-size: .82rem }
 .shipment-facts dd { margin: 0; font-weight: 600 }
+.shipment-progress { position: relative; margin-block: 18px 16px }
+.shipment-route { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; text-align: center }
+.shipment-route::before { content: ""; position: absolute; inset-inline: 16.67%; inset-block-start: 13px; height: 2px; background: var(--line-2) }
+.shipment-route li { position: relative; display: grid; justify-items: center; gap: 8px; color: var(--muted); font-size: .8rem; line-height: 1.3 }
+.shipment-stop { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--line-2); border-radius: 50%; background: var(--bg); font-weight: 700 }
+.shipment-route [aria-current="step"] { font-weight: 700; color: var(--ink) }
+.shipment-route [aria-current="step"] .shipment-stop { border-color: var(--gold); color: var(--gold) }
+.shipment-parcel { position: absolute; inset-inline-start: calc(50% - 7px); inset-block-start: 7px; width: 14px; height: 14px; border: 2px solid var(--gold); border-radius: 2px; background: var(--bg); animation: shipment-handoff 850ms ease-out both }
+.shipment-parcel::after { content: ""; position: absolute; inset-block-start: 0; inset-inline-start: 4px; height: 5px; border-inline-start: 2px solid var(--gold) }
+@keyframes shipment-handoff {
+  from { inset-inline-start: calc(16.67% - 7px) }
+  to { inset-inline-start: calc(50% - 7px) }
+}
+@media (prefers-reduced-motion: reduce) { .shipment-parcel { animation: none } }
 .delivery-help { margin-block-start: 24px }
 </style>
 </head>
@@ -54,22 +68,31 @@
   <form class="delivery-form" id="lookup" autocomplete="off">
     <label for="shipment-code">Shipment code</label>
     <div class="lookup">
-      <input id="shipment-code" dir="ltr" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="QT-SHP-0001" maxlength="20" required>
+      <input id="shipment-code" dir="ltr" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="QT-SHP-188312" maxlength="20" required>
       <button class="btn btn-gold" type="submit">Check status</button>
     </div>
   </form>
-  <p class="delivery-example"><a href="/delivery.html?c=QT-SHP-0001" id="example-link">Try an example shipment</a></p>
+  <p class="delivery-example"><a href="/delivery.html?c=QT-SHP-188312" id="example-link">Try an example shipment</a></p>
   <div role="status" aria-atomic="true">
     <p id="feedback"></p>
     <section class="card delivery-result" id="result" hidden>
       <p class="tag" id="example-label" hidden>Example shipment</p>
       <h2 id="status"></h2>
       <p id="detail"></p>
+      <div class="shipment-progress" id="shipment-progress" hidden>
+        <ol class="shipment-route" aria-label="Shipment progress">
+          <li><span class="shipment-stop" aria-hidden="true">✓</span><span>Prepared</span></li>
+          <li aria-current="step"><span class="shipment-stop" aria-hidden="true"></span><span>Handed to carrier</span></li>
+          <li><span class="shipment-stop" aria-hidden="true"></span><span>Arrives in the UAE</span></li>
+        </ol>
+      </div>
       <dl class="shipment-facts" id="shipment-facts" hidden>
-        <div><dt>Shipment code</dt><dd><bdi>QT-SHP-0001</bdi></dd></div>
+        <div><dt>Shipment code</dt><dd><bdi>QT-SHP-188312</bdi></dd></div>
         <div><dt>Item</dt><dd>Replacement part</dd></div>
         <div><dt>Origin</dt><dd>Texas, USA</dd></div>
-        <div><dt>Destination</dt><dd>United Arab Emirates</dd></div>
+        <div><dt>Destination</dt><dd>Bani Yas, Abu Dhabi, UAE</dd></div>
+        <div><dt>Postal code (Onwani)</dt><dd>Pending address confirmation</dd></div>
+        <div><dt>Shipment type</dt><dd>Personal</dd></div>
         <div><dt>Estimated arrival</dt><dd>Pending carrier confirmation</dd></div>
       </dl>
       <p id="updated" hidden><span>Last courier update</span> <time id="updated-time"></time></p>
@@ -87,7 +110,7 @@ const lang = ar || params.has("lang") ? (ar ? "&lang=ar" : "&lang=en") : "";
 const dateFormat = new Intl.DateTimeFormat(ar ? "ar-AE" : "en-AE", {
   dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dubai"
 });
-const exampleCode = "QT-SHP-0001";
+const exampleCode = "QT-SHP-188312";
 const $ = id => document.getElementById(id);
 const states = {
   pending: ["Awaiting courier update", "Queen Tech has yet to confirm the courier’s departure."],
@@ -117,9 +140,16 @@ function showMessage(message) {
 function showExample() {
   $("feedback").textContent = "";
   $("result").dataset.state = "in_transit";
-  $("status").textContent = window.t("Shipped from the USA");
-  $("detail").textContent = window.t("Your replacement part is on its way from Texas to the UAE.");
+  $("status").textContent = window.t("Handed to the carrier");
+  $("detail").textContent = window.t("The sender handed the replacement part to the carrier in Texas.");
   $("example-label").hidden = false;
+  const parcel = document.createElement("span");
+  parcel.className = "shipment-parcel";
+  parcel.setAttribute("aria-hidden", "true");
+  const progress = $("shipment-progress");
+  progress.querySelector(".shipment-parcel")?.remove();
+  progress.appendChild(parcel);
+  $("shipment-progress").hidden = false;
   $("shipment-facts").hidden = false;
   $("updated").hidden = true;
   $("result").hidden = false;
@@ -134,6 +164,7 @@ function showStatus(repair) {
   displayed = signature;
   $("feedback").textContent = "";
   $("example-label").hidden = true;
+  $("shipment-progress").hidden = true;
   $("shipment-facts").hidden = true;
   $("repair-link").hidden = false;
   $("result").dataset.state = state;
@@ -149,7 +180,7 @@ function showStatus(repair) {
 
 async function check(raw, manual = false) {
   const input = String(raw || "").trim().toUpperCase();
-  const shipmentCode = /^QT-SHP-[0-9]{4}$/.test(input) ? input : null;
+  const shipmentCode = /^QT-SHP-[0-9]{6}$/.test(input) ? input : null;
   const code = shipmentCode || cleanCode(input);
   if (!manual && (!code || checking || document.hidden)) return;
   const id = ++requestId;
@@ -157,7 +188,7 @@ async function check(raw, manual = false) {
   checking = !!code && !shipmentCode;
   if (manual) routeLinks(code);
   if (!code) {
-    showMessage("Enter a shipment code in the format QT-SHP-0001.");
+    showMessage("Enter a shipment code in the format QT-SHP-188312.");
     return;
   }
   if (shipmentCode) {
