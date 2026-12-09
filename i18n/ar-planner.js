@@ -37,7 +37,7 @@ QT_AR.add({
   "Your plan":"خطتك",
   "Cameras":"الكاميرات","Recorder (NVR)":"جهاز التسجيل (NVR)","Storage":"التخزين",
   "Estimated total":"الإجمالي التقديري",
-  "Send this plan on WhatsApp":"أرسل الخطة على واتساب",
+  "Send this plan by email":"أرسل الخطة بالبريد الإلكتروني",
   "Compare brands and exact prices →":"قارن الماركات والأسعار الدقيقة ←",
   "How we work it out":"كيف نحسبها",
   "Simple rules, real prices.":"قواعد بسيطة وأسعار حقيقية.",
@@ -80,7 +80,7 @@ QT_AR.add({
   "22\" monitor for the recorder":"شاشة 22 بوصة لجهاز التسجيل",
   "Camera installation (cabling, mounting, testing)":"تركيب كاميرا (تمديد كابلات، تثبيت، اختبار)",
   "Recorder setup + phone app + handover":"إعداد المسجّل + تطبيق الهاتف + التسليم",
-  /* WhatsApp message */
+  /* email */
   "Hello Queen Tech, I made a CCTV plan on your website.":"مرحباً كوين تك، عملت خطة كاميرات مراقبة على موقعكم.",
   "Property:":"العقار:","Cameras:":"الكاميرات:","Recorder:":"جهاز التسجيل:","Storage:":"التخزين:","Brand:":"الماركة:",
   "colour at night outside":"ألوان ليلية في الخارج","about":"حوالي","motion":"عند الحركة",

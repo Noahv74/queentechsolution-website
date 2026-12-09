@@ -181,8 +181,8 @@ footer a{color:var(--muted)}
   <p class="count" id="count"></p>
   <div class="arts" id="arts"></div>
   <div class="ask">
-    <p><b>Still stuck?</b> Send us a photo of the wiring or the error on WhatsApp and we'll help.</p>
-    <a class="btn btn-wa" id="askwa" href="https://wa.me/971557971520" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    <p><b>Still stuck?</b> Send us a photo of the wiring or the error through the contact page and we'll help.</p>
+    <a class="btn btn-wa" id="askwa" href="mailto:customercare@qts.ae">Ask by email</a>
   </div>
   <div class="coffee" data-coffee hidden>
     <p><b>We write these guides to make your work easier, free.</b> If one saved your day, you can support the site with a coffee ☕</p>
@@ -194,11 +194,11 @@ footer a{color:var(--muted)}
 <script>
 (function(){
 "use strict";
-var A=window.QT_HELP||[],ar=window.QT_LANG==="ar",WA="971557971520";
+var A=window.QT_HELP||[],ar=window.QT_LANG==="ar";
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-var L=ar?{all:"الكل",guide:"دليل تركيب",fix:"حل مشكلة",guides:"أدلة التركيب",fixes:"حل المشاكل",cctv:"كاميرات",access:"أكسس كنترول",network:"شبكات",barrier:"بوابات المواقف",intercom:"إنتركم",steps:"الخطوات",tip:"نصيحة",when:"",ask:"ما زالت المشكلة؟ اسألنا على واتساب",copy:"نسخ الرابط",copied:"تم النسخ ✓",count:function(n){return n===1?"دليل واحد":n===2?"دليلان":n<=10?n+" أدلة":n+" دليلاً"},none:"لا توجد نتائج. جرّب كلمة أخرى، أو اسألنا على واتساب.",msg:"مرحباً كوين تك، أحتاج مساعدة: "}
-            :{all:"All",guide:"Installation guide",fix:"Fix a problem",guides:"Installation guides",fixes:"Fix a problem",cctv:"CCTV",access:"Access control",network:"Network",barrier:"Gate barrier",intercom:"Intercom",steps:"Steps",tip:"Tip",ask:"Still not working? Ask us on WhatsApp",copy:"Copy link",copied:"Copied ✓",count:function(n){return n+(n===1?" guide":" guides")},none:"No results. Try another word, or ask us on WhatsApp.",msg:"Hello Queen Tech, I need help with: "};
+var L=ar?{all:"الكل",guide:"دليل تركيب",fix:"حل مشكلة",guides:"أدلة التركيب",fixes:"حل المشاكل",cctv:"كاميرات",access:"أكسس كنترول",network:"شبكات",barrier:"بوابات المواقف",intercom:"إنتركم",steps:"الخطوات",tip:"نصيحة",when:"",ask:"ما زالت المشكلة؟ اسألنا بالبريد الإلكتروني",copy:"نسخ الرابط",copied:"تم النسخ ✓",count:function(n){return n===1?"دليل واحد":n===2?"دليلان":n<=10?n+" أدلة":n+" دليلاً"},none:"لا توجد نتائج. جرّب كلمة أخرى، أو اسألنا بالبريد الإلكتروني.",msg:"مرحباً كوين تك، أحتاج مساعدة: "}
+            :{all:"All",guide:"Installation guide",fix:"Fix a problem",guides:"Installation guides",fixes:"Fix a problem",cctv:"CCTV",access:"Access control",network:"Network",barrier:"Gate barrier",intercom:"Intercom",steps:"Steps",tip:"Tip",ask:"Still not working? Ask us by email",copy:"Copy link",copied:"Copied ✓",count:function(n){return n+(n===1?" guide":" guides")},none:"No results. Try another word, or ask us by email.",msg:"Hello Queen Tech, I need help with: "};
 var F=[["all",L.all],["guide",L.guides],["fix",L.fixes],null,["cctv",L.cctv],["access",L.access],["network",L.network],["barrier",L.barrier],["intercom",L.intercom]];
 var sel="all";
 $("filters").innerHTML=F.map(function(f){return f?'<button type="button" data-f="'+f[0]+'" aria-pressed="'+(f[0]===sel)+'">'+esc(f[1])+'</button>':'<span class="sep"></span>'}).join("");
@@ -218,7 +218,7 @@ function render(){
       '<div class="body"><ol>'+c.steps.map(function(s){return'<li><span>'+esc(s)+'</span></li>'}).join("")+'</ol>'+
       (c.tip?'<p class="tipbox"><b>'+esc(L.tip)+':</b> '+esc(c.tip)+'</p>':"")+
       (a.links&&a.links.length?'<div class="links-row">'+a.links.map(function(l){return'<a href="'+esc(l[0])+'">'+esc(ar?l[2]:l[1])+' →</a>'}).join("")+'</div>':"")+
-      '<div class="acts"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(L.msg+c.t+"\n"+location.origin+"/help.html#"+a.id)+'">'+esc(L.ask)+'</a><button class="btn btn-line" type="button" data-copy="'+a.id+'">'+esc(L.copy)+'</button></div></div></details>'}).join("")
+      '<div class="acts"><a class="btn btn-wa" target="_blank" rel="noopener" href="mailto:customercare@qts.ae?subject=Queen%20Tech%20support&body='+encodeURIComponent(L.msg+c.t+"\n"+location.origin+"/help.html#"+a.id)+'">'+esc(L.ask)+'</a><button class="btn btn-line" type="button" data-copy="'+a.id+'">'+esc(L.copy)+'</button></div></div></details>'}).join("")
     :'<div class="empty">'+esc(L.none)+'</div>';
   $("arts").setAttribute("translate","no");
 }
@@ -230,7 +230,7 @@ $("arts").addEventListener("click",function(e){var b=e.target.closest("[data-cop
   try{navigator.clipboard.writeText(u).then(ok,function(){prompt("",u)})}catch(x){prompt("",u)}});
 render();
 var h=location.hash.slice(1);if(h){var d=document.getElementById(h);if(d&&d.tagName==="DETAILS"){d.open=true;setTimeout(function(){d.scrollIntoView({block:"start"})},50)}}
-$("askwa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(ar?"مرحباً كوين تك، أحتاج مساعدة في التركيب. سأرسل صورة.":"Hello Queen Tech, I need help on site. I'll send a photo.");
+$("askwa").href="mailto:customercare@qts.ae?subject=Queen%20Tech%20support&body="+encodeURIComponent(ar?"مرحباً كوين تك، أحتاج مساعدة في التركيب. سأرسل صورة.":"Hello Queen Tech, I need help on site. I'll send a photo.");
 })();
 </script>
 </body>

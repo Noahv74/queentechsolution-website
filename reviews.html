@@ -234,7 +234,7 @@ footer a{color:var(--muted)}
     <div id="thanks" hidden></div>
   </section>
 </main>
-<footer class="wrap">Queen Tech Solutions · <a href="/">Home</a> · <a href="/contact.html">Contact</a> · <span>Open every day 10am–10pm · Urgent: +971 55 797 1520</span></footer>
+<footer class="wrap">Queen Tech Solutions · <a href="/">Home</a> · <a href="/contact.html">Contact</a> · <span>Open every day 10am–10pm</span></footer>
 
 <script>
 (function(){
@@ -257,8 +257,8 @@ const ar = window.QT_LANG === "ar", $ = id => document.getElementById(id), GREV 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const SV = ar ? { cctv: "كاميرات مراقبة", access: "أنظمة دخول", barrier: "بوابات مواقف", network: "شبكات وواي فاي", it: "دعم IT", laptop: "صيانة لابتوب/كمبيوتر", phone: "صيانة موبايل", gaming: "جيمرز", other: "أخرى" }
               : { cctv: "CCTV", access: "Access control", barrier: "Gate barrier", network: "Network & Wi-Fi", it: "IT support", laptop: "Laptop & PC repair", phone: "Phone repair", gaming: "Gaming PC", other: "Other" };
-const L = ar ? { all: "الكل", reviews: "تقييم", none: "لسه مفيش تقييمات منشورة. كن أول واحد يكتب!", verified: "✔ شغل متأكد منه", replied: "رد كوين تك", off: "التقييمات هتظهر هنا قريب.", rate: "اختار عدد النجوم.", name: "اكتب اسمك.", text: "اكتب تقييمك (10 حروف على الأقل).", sending: "جاري الإرسال…", thanks: "شكراً! تقييمك وصل وهيظهر بعد مراجعة سريعة.", g: "ممكن كمان تنشره على جوجل؟ نسخنا كلامك، الصقه هناك واضغط نشر.", gbtn: "⭐ انشره على جوجل", fail: "مقدرناش نبعته دلوقتي. ابعته لنا على واتساب:", wa: "ابعته على واتساب", loc: "ar-AE", stars: ["سيئ جداً", "سيئ", "مقبول", "جيد", "ممتاز"] }
-             : { all: "All", reviews: "reviews", none: "No published reviews yet. Be the first to write one!", verified: "✔ Verified job", replied: "Queen Tech replied", off: "Reviews will appear here soon.", rate: "Please choose a star rating.", name: "Please enter your name.", text: "Please write your review (at least 10 characters).", sending: "Sending…", thanks: "Thank you! Your review arrived and will appear after a quick check.", g: "Would you also post it on Google? We copied your words: paste them there and press Post.", gbtn: "⭐ Post it on Google", fail: "We couldn't send it right now. Send it to us on WhatsApp instead:", wa: "Send on WhatsApp", loc: "en-GB", stars: ["Very bad", "Bad", "OK", "Good", "Excellent"] };
+const L = ar ? { all: "الكل", reviews: "تقييم", none: "لسه مفيش تقييمات منشورة. كن أول واحد يكتب!", verified: "✔ شغل متأكد منه", replied: "رد كوين تك", off: "التقييمات هتظهر هنا قريب.", rate: "اختار عدد النجوم.", name: "اكتب اسمك.", text: "اكتب تقييمك (10 حروف على الأقل).", sending: "جاري الإرسال…", thanks: "شكراً! تقييمك وصل وهيظهر بعد مراجعة سريعة.", g: "ممكن كمان تنشره على جوجل؟ نسخنا كلامك، الصقه هناك واضغط نشر.", gbtn: "⭐ انشره على جوجل", fail: "مقدرناش نبعته دلوقتي. ابعته لنا بالبريد الإلكتروني:", wa: "ابعته بالبريد الإلكتروني", loc: "ar-AE", stars: ["سيئ جداً", "سيئ", "مقبول", "جيد", "ممتاز"] }
+             : { all: "All", reviews: "reviews", none: "No published reviews yet. Be the first to write one!", verified: "✔ Verified job", replied: "Queen Tech replied", off: "Reviews will appear here soon.", rate: "Please choose a star rating.", name: "Please enter your name.", text: "Please write your review (at least 10 characters).", sending: "Sending…", thanks: "Thank you! Your review arrived and will appear after a quick check.", g: "Would you also post it on Google? We copied your words: paste them there and press Post.", gbtn: "⭐ Post it on Google", fail: "We couldn't send it right now. Send it to us by email instead:", wa: "Send by email", loc: "en-GB", stars: ["Very bad", "Bad", "OK", "Good", "Excellent"] };
 const star = n => '<span class="st" aria-label="' + n + '/5">' + "★★★★★".slice(0, n) + '<i>' + "★★★★★".slice(n) + '</i></span>';
 let all = [], filt = "all";
 function draw() {
@@ -307,7 +307,7 @@ f.addEventListener("submit", async e => {
     f.hidden = true; $("thanks").hidden = false;
     $("thanks").innerHTML = '<p class="big">' + L.thanks + '</p><p class="muted">' + L.g + '</p><a class="btn btn-gold" href="' + GREV + '" target="_blank" rel="noopener">' + L.gbtn + '</a>';
   } catch (err) {
-    m.innerHTML = esc(L.fail) + ' <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/971557971520?text=' + encodeURIComponent(waTxt) + '">' + L.wa + '</a>';
+    m.innerHTML = esc(L.fail) + ' <a class="btn btn-wa" target="_blank" rel="noopener" href="mailto:sales@queentechsolution.info' + encodeURIComponent(waTxt) + '">' + L.wa + '</a>';
     f.querySelector("button[type=submit]").disabled = false;
   }
 });

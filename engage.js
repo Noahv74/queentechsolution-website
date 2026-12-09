@@ -1,6 +1,6 @@
 /* Queen Tech – engagement helpers (loaded on every page by i18n.js):
    1) Review popup: after games or free tools. Stars + comment, then the customer chooses to post it on Google
-      (text copied for them) or send it to us privately on WhatsApp. Same options for every rating (no review gating).
+      (text copied for them) or send it to us privately by email. Same options for every rating (no review gating).
    2) "Feeling bored?" invite to the arcade for visitors who haven't played yet. */
 (function () {
   "use strict";
@@ -8,7 +8,7 @@
   var AR = (window.QT_LANG || document.documentElement.lang) === "ar";
   function L(en, ar) { return AR ? ar : en; }
   var REVIEW = (window.QT_SITE && window.QT_SITE.reviewUrl) || "https://g.page/r/CXPWAzSYn864ECE/review";
-  var WA = "971557971520", path = location.pathname, DAY = 864e5;
+  var path = location.pathname, DAY = 864e5;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function sget(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
@@ -79,7 +79,7 @@
       '<textarea maxlength="500" placeholder="' + L("What did you like? What can we do better? (optional)", "إيه اللي عجبك؟ وإيه اللي نقدر نحسّنه؟ (اختياري)") + '"></textarea>' +
       '<input type="text" maxlength="40" autocomplete="name" placeholder="' + L("Your name (optional)", "اسمك (اختياري)") + '">' +
       '<div class="acts"><button class="g" type="button" data-a="google">⭐ ' + L("Post it on Google", "انشره على جوجل") + '</button>' +
-      '<button class="w" type="button" data-a="wa">' + L("Send it to us on WhatsApp", "ابعته لنا على واتساب") + '</button>' +
+      '<button class="w" type="button" data-a="wa">' + L("Send it to us by email", "ابعته لنا بالبريد الإلكتروني") + '</button>' +
       '<button class="n" type="button" data-a="later">' + L("Not now", "مش دلوقتي") + '</button></div>' +
       '<p style="font-size:.78rem;margin-top:10px">' + L("Google: your text is copied, just paste it and tap Post.", "جوجل: بننسخ كلامك تلقائياً، الصقه واضغط نشر.") + '</p></div>' +
       '<div class="step3" hidden><div class="ok">🙏</div><h3>' + L("Thank you!", "شكراً لك!") + '</h3><p>' + L("Your feedback helps us serve Dubai and Abu Dhabi better.", "رأيك يساعدنا نخدم دبي وأبوظبي بشكل أفضل.") + '</p>' +
@@ -118,7 +118,7 @@
         var stars = "★★★★★".slice(0, open.stars) + "☆☆☆☆☆".slice(0, 5 - open.stars);
         var lines = [L("Hello Queen Tech, my feedback:", "مرحباً كوين تك، هذا رأيي:"), stars + " (" + open.stars + "/5) · " + (open.source === "game" ? L("Games", "الألعاب") : open.source === "tool" ? L("Free tools", "الأدوات المجانية") : L("Website", "الموقع"))];
         if (x.c) lines.push(x.c); if (x.nm) lines.push("— " + x.nm);
-        window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener"); finish();
+        location.href = "mailto:customercare@qts.ae?subject=Queen%20Tech%20support&body=" + encodeURIComponent(lines.join("\n")); finish();
       }
     });
     return true;

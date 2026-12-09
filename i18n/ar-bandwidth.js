@@ -184,7 +184,7 @@ QT_AR.add({
     [/^(\d+) sec$/, "$1 ثانية"],
     [/^About ([\d.,]+) MB per second actually moving\.$/, "حوالي $1 MB في الثانية تنتقل فعلياً."],
     /* footer / band */
-    [/^Call (\+971 55 797 1520)$/, "اتصل $1"],
+    [/^Call (\customercare@qts.ae)$/, "اتصل $1"],
     [/^Dubai and Abu Dhabi · (.+)$/, "دبي وأبوظبي · $1"]
   ]);
 })();

@@ -16,10 +16,10 @@ CROWN = '<svg class="crown" viewBox="0 0 36 36" aria-hidden="true"><rect x=".5" 
 
 UI = {
  "en": {"home": "Home", "services": "Services", "prices": "Prices", "tools": "Free tools", "visit": "Free site visit",
-        "brand_small": "Solutions · Dubai · Abu Dhabi", "wa_btn": "WhatsApp us", "call": "Call", "arrow": "→", "t_what": "Included", "t_who": "Who it's for", "t_area": "Areas", "t_price": "Pricing",
+        "brand_small": "Solutions · Dubai · Abu Dhabi", "wa_btn": "Email us", "call": "Call", "arrow": "→", "t_what": "Included", "t_who": "Who it's for", "t_area": "Areas", "t_price": "Pricing",
         "how": "How it works", "t_how": "Process", "faq": "Questions", "faq_h": "Common questions.", "related": "Related", "related_h": "You may also need.",
-        "cta_tag": "Free site visit", "cta_h": "Tell us what you need.", "cta_p": "Message us on WhatsApp with a short description and a photo or two. We reply the same day with next steps, and confirm the price in writing before any work starts.",
-        "book": "Book a free site visit", "addr": "Dubai and Abu Dhabi · +971 55 797 1520 · sales@queentechsolution.info · Open every day 10am–10pm",
+        "cta_tag": "Free site visit", "cta_h": "Tell us what you need.", "cta_p": "Message us by email with a short description and a photo or two. We reply the same day with next steps, and confirm the price in writing before any work starts.",
+        "book": "Book a free site visit", "addr": "Dubai and Abu Dhabi · sales@queentechsolution.info · Open every day 10am–10pm",
         "from": "From", "install": "Installation", "per": {"camera": "per camera", "system": "per system", "door": "per door", "unit": "per unit", "point": "per point", "access point": "per access point", "barrier": "per barrier", "loop": "per loop", "reader": "per reader"},
         "equip": "Equipment", "fine": "Equipment prices are the lowest we found at UAE shops on {d}. Final price confirmed after a free site visit.",
         "offer": "Limited offer: 50% off all installation until 1 December 2026.", "see_prices": "See all prices", "planner": "Plan your cameras",
@@ -28,10 +28,10 @@ UI = {
         "foot_svc": "Services", "rights": "© 2026 Queen Tech Solutions", "lang_name": "العربية", "lang_code": "ar",
         "skip_areas": "", "dubai": "Dubai", "abudhabi": "Abu Dhabi", "office_note": "No office visit needed: we come to you anywhere in Dubai and Abu Dhabi."},
  "ar": {"home": "الرئيسية", "services": "الخدمات", "prices": "الأسعار", "tools": "أدوات مجانية", "visit": "زيارة مجانية للموقع",
-        "brand_small": "حلول تقنية · دبي · أبوظبي", "wa_btn": "راسلنا على واتساب", "call": "اتصل", "arrow": "←", "t_what": "يشمل", "t_who": "لمن", "t_area": "المناطق", "t_price": "التسعير",
+        "brand_small": "حلول تقنية · دبي · أبوظبي", "wa_btn": "راسلنا بالبريد الإلكتروني", "call": "اتصل", "arrow": "←", "t_what": "يشمل", "t_who": "لمن", "t_area": "المناطق", "t_price": "التسعير",
         "how": "كيف نعمل", "t_how": "الخطوات", "faq": "أسئلة", "faq_h": "أسئلة شائعة.", "related": "ذات صلة", "related_h": "قد تحتاج أيضاً.",
-        "cta_tag": "زيارة مجانية للموقع", "cta_h": "أخبرنا بما تحتاجه.", "cta_p": "راسلنا على واتساب بوصف قصير وصورة أو صورتين. نرد في نفس اليوم بالخطوات التالية، ونؤكد السعر كتابياً قبل بدء أي عمل.",
-        "book": "احجز زيارة مجانية", "addr": "دبي وأبوظبي · ‎+971 55 797 1520 · sales@queentechsolution.info · مفتوحين يومياً من 10 صباحاً لـ 10 مساءً",
+        "cta_tag": "زيارة مجانية للموقع", "cta_h": "أخبرنا بما تحتاجه.", "cta_p": "راسلنا بالبريد الإلكتروني بوصف قصير وصورة أو صورتين. نرد في نفس اليوم بالخطوات التالية، ونؤكد السعر كتابياً قبل بدء أي عمل.",
+        "book": "احجز زيارة مجانية", "addr": "دبي وأبوظبي · ‎customercare@qts.ae · sales@queentechsolution.info · مفتوحين يومياً من 10 صباحاً لـ 10 مساءً",
         "from": "ابتداءً من", "install": "التركيب", "per": {"camera": "لكل كاميرا", "system": "لكل نظام", "door": "لكل باب", "unit": "لكل وحدة", "point": "لكل نقطة", "access point": "لكل نقطة وصول", "barrier": "لكل بوابة", "loop": "لكل حساس", "reader": "لكل قارئ"},
         "equip": "الأجهزة", "fine": "أسعار الأجهزة هي أقل ما وجدناه في متاجر الإمارات بتاريخ {d}. يتم تأكيد السعر النهائي بعد زيارة مجانية للموقع.",
         "offer": "عرض لفترة محدودة: خصم 50% على كل أعمال التركيب حتى 1 ديسمبر 2026.", "see_prices": "كل الأسعار", "planner": "خطّط كاميراتك",
@@ -125,14 +125,14 @@ def build(pg, lang):
     other = "ar" if lang == "en" else "en"
     canon = SITE + url(slug, lang)
     pre = "" if lang == "en" else "/ar"
-    wa = "https://wa.me/971557971520?text=" + __import__("urllib.parse").parse.quote(c["wa"])
+    wa = "mailto:sales@queentechsolution.info" + __import__("urllib.parse").parse.quote(c["wa"])
     fonts = ("family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500"
              if lang == "en" else
              "family=Big+Shoulders+Display:wght@900&family=Noto+Kufi+Arabic:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500")
     area_served = {"dubai": [{"@type": "City", "name": "Dubai"}], "abudhabi": [{"@type": "City", "name": "Abu Dhabi"}],
                    "both": [{"@type": "City", "name": "Dubai"}, {"@type": "City", "name": "Abu Dhabi"}]}[pg["city"]]
     biz = {"@type": "LocalBusiness", "@id": SITE + "/#business", "name": "Queen Tech Solutions", "url": SITE + "/",
-           "telephone": "+971557971520", "email": "sales@queentechsolution.info", "image": SITE + "/og-image.png",
+           "email": "sales@queentechsolution.info", "image": SITE + "/og-image.png",
            "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressRegion": "Dubai", "addressCountry": "AE"},
            "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "22:00"}]}
     graph = [
@@ -249,7 +249,7 @@ def build(pg, lang):
     <p class="lede">{e(c["lede"])}</p>
     <div class="cta-row">
       <a class="btn btn-wa" href="{e(wa)}" target="_blank" rel="noopener">{WA_SVG}<span>{e(u["wa_btn"])}</span></a>
-      <a class="btn btn-line" href="tel:+971557971520">{TEL_SVG}<span>{e(u["call"])} <span dir="ltr">+971 55 797 1520</span></span></a>
+
     </div>
     <ul class="facts">{facts}</ul>
   </section>
@@ -308,7 +308,7 @@ def build(pg, lang):
   <div>{e(u["rights"])} · {e(u["addr"])} · <a href="{home}">{e(u["home"])}</a> · <a href="{contact}">{"Contact" if lang=="en" else "تواصل معنا"}</a> · <a href="/privacy.html">{"Privacy" if lang=="en" else "الخصوصية"}</a></div>
 </footer>
 
-<a class="wa-float" href="{e(wa)}" target="_blank" rel="noopener" aria-label="{"Chat on WhatsApp" if lang=="en" else "تحدث معنا على واتساب"}"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg></a>
+<a class="wa-float" href="{e(wa)}" target="_blank" rel="noopener" aria-label="{"Email us" if lang=="en" else "تحدث معنا بالبريد الإلكتروني"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
 {"<script src=\"/prices.js\"></script><script src=\"/svc-prices.js\"></script>" if pg["prices"] else ""}
 </body>
 </html>

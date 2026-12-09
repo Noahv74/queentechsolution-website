@@ -1,12 +1,11 @@
 /* Queen Tech assistant – chat bubble on every page (loaded by i18n.js).
    Works on its own: quick answers, step-by-step problem diagnosis from the Help centre,
-   gamer issues, prices and offers, then hands the customer to WhatsApp with a summary.
+   gamer issues, prices and offers, then offers an email draft with a summary.
    Real AI for free-text questions: set AI_ENDPOINT to the Cloudflare Worker URL (see /ai-worker/README.md). */
 (function(){
 "use strict";
 if(window.QT_ASSIST)return;window.QT_ASSIST=true;
 var AI_ENDPOINT=window.QT_AI_ENDPOINT||"";                     /* e.g. "https://queentech-ai.<your-account>.workers.dev/chat" */
-var WA="971557971520";
 var REVIEW=(window.QT_SITE&&window.QT_SITE.reviewUrl)||"https://g.page/r/CXPWAzSYn864ECE/review";
 var AR=(window.QT_LANG||document.documentElement.lang)==="ar";
 function L(en,ar){return AR?ar:en}
@@ -105,10 +104,10 @@ function open(){
   var d=btn.querySelector(".dot");if(d)d.remove();
   if(box){box.hidden=false;btn.hidden=true;inp.focus();return}
   box=document.createElement("div");box.id="qa";box.setAttribute("role","dialog");box.setAttribute("aria-label",L("Queen Tech assistant","مساعد كوين تك"));box.setAttribute("translate","no");
-  box.innerHTML='<div class="hd">'+CROWN.replace('<svg','<svg class="av"')+'<div><b>'+L("Queen Tech assistant","مساعد كوين تك")+'</b><small>'+L("Instant answers · a real engineer on WhatsApp","إجابات فورية · ومهندس حقيقي على واتساب")+'</small></div><button class="x" type="button" aria-label="'+L("Close","إغلاق")+'">×</button></div>'+
+  box.innerHTML='<div class="hd">'+CROWN.replace('<svg','<svg class="av"')+'<div><b>'+L("Queen Tech assistant","مساعد كوين تك")+'</b><small>'+L("Instant answers · a real engineer by email","إجابات فورية · ومهندس حقيقي بالبريد الإلكتروني")+'</small></div><button class="x" type="button" aria-label="'+L("Close","إغلاق")+'">×</button></div>'+
     '<div class="log" aria-live="polite"></div>'+
     '<form><input type="text" autocomplete="off" maxlength="400" placeholder="'+L("Describe your problem or ask a question…","اكتب مشكلتك أو سؤالك…")+'" aria-label="'+L("Your message","رسالتك")+'"><button type="submit" aria-label="'+L("Send","إرسال")+'"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3 10l12 2-12 2z"/></svg></button></form>'+
-    '<div class="ft">'+L("Automatic assistant. For a confirmed price or booking, we reply on WhatsApp.","مساعد آلي. لتأكيد السعر أو الحجز نرد عليك على واتساب.")+'</div>';
+    '<div class="ft">'+L("Automatic assistant. For a confirmed price or booking, we reply by email.","مساعد آلي. لتأكيد السعر أو الحجز نرد عليك بالبريد الإلكتروني.")+'</div>';
   document.body.appendChild(box);btn.hidden=true;
   log=box.querySelector(".log");inp=box.querySelector("input");
   box.querySelector(".x").onclick=close;
@@ -138,7 +137,7 @@ function waChip(extra){
   if(extra)lines.push(extra);
   var last=hist.filter(function(h){return h.indexOf("Customer: ")===0}).slice(-3).map(function(h){return"• "+h.slice(10)});
   if(last.length)lines=lines.concat([L("My messages:","رسائلي:")],last);
-  return{t:L("💬 Talk to an engineer on WhatsApp","💬 كلّم مهندس على واتساب"),href:"https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n")),ext:1,wa:1};
+  return{t:L("💬 Email an engineer","💬 كلّم مهندس بالبريد الإلكتروني"),href:"mailto:customercare@qts.ae?subject=Queen%20Tech%20support&body="+encodeURIComponent(lines.join("\n")),wa:1};
 }
 function menu(){return[{t:L("🔧 Something isn't working","🔧 عندي مشكلة"),a:"diag"},{t:L("💰 Prices & offers","💰 الأسعار والعروض"),a:"price"},{t:L("🎮 Gamers & Steam games","🎮 الجيمرز وألعاب Steam"),a:"games"},{t:L("📅 Book a free site visit","📅 احجز زيارة مجانية"),a:"visit"}]}
 function welcome(){
@@ -172,7 +171,7 @@ function act(a,v){
     else bot(L("Good news: <b>"+esc(g[1])+"</b> can usually be fixed <b>online with AnyDesk</b> while you watch your screen. Install AnyDesk, send us the number, and an engineer connects.","خبر جيد: <b>"+esc(g[2])+"</b> غالباً تتحل <b>أونلاين عبر AnyDesk</b> وأنت تشاهد شاشتك. حمّل AnyDesk وابعت لنا الرقم ومهندسنا يتصل."),[{t:L("Start the online fix","ابدأ الحل أونلاين"),href:"/gamers.html#"+v},{t:L("Download AnyDesk (official)","تحميل AnyDesk (الرسمي)"),href:"https://anydesk.com/en/downloads",ext:1},waChip()]);
     break;
   case"yes":bot(L("Great, glad it's sorted! 🎉 If we helped, a quick Google review means a lot to us.","ممتاز، سعيد إنها اتحلت! 🎉 لو ساعدناك، تقييم سريع على جوجل يفرق معانا كتير."),[{t:L("⭐ Review us on Google","⭐ قيّمنا على جوجل"),href:REVIEW,ext:1}].concat(menu()));break;
-  case"no":bot(L("No problem, let's get an engineer on it. Tap below and your details go straight to our WhatsApp.","ولا يهمك، خلّي المهندس يتابعها معاك. اضغط تحت وتفاصيلك هتوصل على واتساب مباشرة."),[waChip(L("The quick steps didn't fix it.","الخطوات السريعة لم تحل المشكلة.")),{t:L("Book a site visit","احجز زيارة"),href:P("/contact.html")}]);break;
+  case"no":bot(L("No problem, let's get an engineer on it. Tap below to open an email draft with your details.","ولا يهمك، خلّي المهندس يتابعها معاك. اضغط تحت وتفاصيلك هتوصل بالبريد الإلكتروني مباشرة."),[waChip(L("The quick steps didn't fix it.","الخطوات السريعة لم تحل المشكلة.")),{t:L("Book a site visit","احجز زيارة"),href:P("/contact.html")}]);break;
   case"other":bot(L("Tell me in a few words what's happening, for example \"camera offline at night\" or \"door won't lock\".","اكتب لي في كلمتين إيه اللي بيحصل، مثلاً \"الكاميرا أوفلاين بالليل\" أو \"الباب مش بيقفل\"."));inp.focus();break;
   default:reply(a);
   }
@@ -186,15 +185,15 @@ function showArticle(h){
 function reply(a){
   switch(a){
   case"price":bot(L("Get an instant price in 30 seconds: pick your goal (home, office, shop, gate barrier…) and the brand."+(O.on?" Installation is <b>50% off until 1 December 2026</b>, camera installation from <b>AED 75</b> each (camera hardware extra).":""),"اعرف السعر فوراً في 30 ثانية: اختار هدفك (بيت، مكتب، محل، بوابة مواقف…) والماركة."+(O.on?" التركيب <b>بخصم 50% حتى 1 ديسمبر 2026</b>، وتركيب الكاميرا من <b>75 درهم</b> (سعر الكاميرا منفصل).":"")),[{t:L("Check my price","احسب سعري"),href:"/price.html"},{t:L("Villa","فيلا"),href:"/price.html?preset=villa"},{t:L("Office","مكتب"),href:"/price.html?preset=office"},{t:L("Shop","محل"),href:"/price.html?preset=shop"},waChip()]);break;
-  case"offer":bot(O.on?L("Current offers, all ending <b>1 December 2026</b>:<ul><li>50% off installation labour (camera installation AED 75 instead of 150, hardware extra)</li><li>Assetto Corsa AED 150 and BeamNG.drive AED 150 with mods</li><li>Grand Theft Auto V AED 200</li><li>Any Steam game: Steam price + AED 50</li></ul>","العروض الحالية، وكلها تنتهي <b>1 ديسمبر 2026</b>:<ul><li>خصم 50% على أجرة التركيب (تركيب الكاميرا 75 بدل 150، والجهاز منفصل)</li><li>Assetto Corsa ب150 و BeamNG.drive ب150 شامل الإضافات</li><li>Grand Theft Auto V ب200</li><li>أي لعبة Steam: سعرها + 50 درهم</li></ul>"):L("There are no running offers right now, but ask us on WhatsApp for the best price.","لا توجد عروض حالياً، لكن اسألنا على واتساب على أفضل سعر."),[{t:L("Check my price","احسب سعري"),href:"/price.html"},{t:L("Game offers","عروض الألعاب"),href:"/gamers.html#games"},waChip()]);break;
+  case"offer":bot(O.on?L("Current offers, all ending <b>1 December 2026</b>:<ul><li>50% off installation labour (camera installation AED 75 instead of 150, hardware extra)</li><li>Assetto Corsa AED 150 and BeamNG.drive AED 150 with mods</li><li>Grand Theft Auto V AED 200</li><li>Any Steam game: Steam price + AED 50</li></ul>","العروض الحالية، وكلها تنتهي <b>1 ديسمبر 2026</b>:<ul><li>خصم 50% على أجرة التركيب (تركيب الكاميرا 75 بدل 150، والجهاز منفصل)</li><li>Assetto Corsa ب150 و BeamNG.drive ب150 شامل الإضافات</li><li>Grand Theft Auto V ب200</li><li>أي لعبة Steam: سعرها + 50 درهم</li></ul>"):L("There are no running offers right now, but ask us by email for the best price.","لا توجد عروض حالياً، لكن اسألنا بالبريد الإلكتروني على أفضل سعر."),[{t:L("Check my price","احسب سعري"),href:"/price.html"},{t:L("Game offers","عروض الألعاب"),href:"/gamers.html#games"},waChip()]);break;
   case"games":bot(L("We buy the game on Steam, set up your account and install it, so you just press Play."+(O.on?" Offers until 1 December 2026: <b>Assetto Corsa AED 150</b>, <b>BeamNG.drive AED 150</b> (with new tracks and cars), <b>GTA V AED 200</b>.":"")+" Any other game: Steam price + AED 50.","نشتري اللعبة من Steam ونجهّز حسابك ونثبّتها، وأنت تضغط Play بس."+(O.on?" عروض حتى 1 ديسمبر 2026: <b>Assetto Corsa ب150</b>، <b>BeamNG.drive ب150</b> (مع طرق وسيارات جديدة)، <b>GTA V ب200</b>.":"")+" أي لعبة تانية: سعر Steam + 50 درهم."),[{t:L("See game offers","شوف عروض الألعاب"),href:"/gamers.html#games"},waChip(L("I'm interested in a Steam game.","مهتم بلعبة من Steam."))]);break;
   case"remote":act("gamer","win");break;
   case"where":bot(L("We don't have a walk-in office: we come to you all over <b>Dubai and Abu Dhabi</b>, and the site survey is free.","ما عندناش مكتب استقبال: بنجيلك في كل <b>دبي وأبوظبي</b>، والمعاينة مجانية."),[{t:L("Book a free visit","احجز زيارة مجانية"),href:P("/contact.html")},waChip()]);break;
   case"visit":bot(L("We visit for free, check the place and send you a written quote. You only pay if you go ahead.","نزورك مجاناً، نعاين المكان ونبعتلك عرض سعر مكتوب، ولا تدفع إلا لو وافقت."),[{t:L("Book a free visit","احجز زيارة مجانية"),href:P("/contact.html")},waChip(L("I'd like a free site visit.","أريد زيارة مجانية للموقع."))]);break;
   case"tools":bot(L("Free tools for planning jobs: CCTV bandwidth and storage calculator, BOQ builder with Excel export, and the Tech corner.","أدوات مجانية لتخطيط الشغل: حاسبة الباندويث والتخزين، منشئ جدول الكميات مع تصدير Excel، وركن الفنيين."),[{t:L("Bandwidth calculator","حاسبة الباندويث"),href:"/bandwidth.html"},{t:L("BOQ builder","جدول الكميات"),href:"/boq.html"},{t:L("Tech corner","ركن الفنيين"),href:"/tech.html"}]);break;
   case"boards":bot(L("For CAME, BFT and Titan barriers: choose the board, type the code on the display (for example E7 or ER31) and you get the cause and the fix step by step, with videos.","لبوابات CAME و BFT و Titan: اختار الكارت، واكتب الكود اللي على الشاشة (مثلاً E7 أو ER31)، وهتلاقي السبب والحل خطوة بخطوة مع فيديوهات."),[{t:L("🚧 Open the board fixer","🚧 افتح أعطال الكروت"),href:"/boards.html"},{t:"CAME",href:"/boards.html#came"},{t:"BFT",href:"/boards.html#bft"},{t:"Titan",href:"/boards.html#titan"},waChip(L("I have a barrier error code.","عندي كود عطل في بوابة."))]);break;
-  case"track":bot(L("Left a device with us? Open <b>FixTrack</b> and type the repair code from your WhatsApp message to see every step: received, diagnosing, waiting for your approval, repairing, ready.","سايب جهازك عندنا؟ افتح <b>FixTrack</b> واكتب كود الإصلاح اللي في رسالة الواتساب، وهتشوف كل خطوة: استلام، فحص، موافقتك، إصلاح، جاهز."),[{t:L("🔧 Track my repair","🔧 تابع إصلاحي"),href:"/track.html"},waChip(L("I'd like an update on my repair.","عايز أعرف حالة إصلاح جهازي."))]);break;
-  case"hours":bot(L("We're open <b>every day, 10am to 10pm</b> (UAE time). Outside these hours, for urgent help call <b>+971 55 797 1520</b>.","مفتوحين <b>كل يوم من 10 صباحاً لـ 10 مساءً</b> (بتوقيت الإمارات). برّه المواعيد دي، لو الموضوع عاجل اتصل على <b>+971 55 797 1520</b>."),[{t:L("📞 Call +971 55 797 1520","📞 اتصل +971 55 797 1520"),href:"tel:+971557971520"},waChip(),{t:L("Contact page","صفحة التواصل"),href:P("/contact.html")}]);break;
+  case"track":bot(L("Left a device with us? Open <b>FixTrack</b> and type the repair code from your email to see every step: received, diagnosing, waiting for your approval, repairing, ready.","سايب جهازك عندنا؟ افتح <b>FixTrack</b> واكتب كود الإصلاح اللي في رسالة البريد الإلكتروني، وهتشوف كل خطوة: استلام، فحص، موافقتك، إصلاح، جاهز."),[{t:L("🔧 Track my repair","🔧 تابع إصلاحي"),href:"/track.html"},waChip(L("I'd like an update on my repair.","عايز أعرف حالة إصلاح جهازي."))]);break;
+  case"hours":bot(L("We're open <b>every day, 10am to 10pm</b> (UAE time).","مفتوحين <b>كل يوم من 10 صباحاً لـ 10 مساءً</b> (بتوقيت الإمارات). برّه المواعيد دي، لو الموضوع عاجل."),[{t:L("📞","📞 اتصل customercare@qts.ae"),href:"tel:customercare@qts.ae"},waChip(),{t:L("Contact page","صفحة التواصل"),href:P("/contact.html")}]);break;
   case"hi":bot(L("Hello! How can I help?","أهلاً بيك! أقدر أساعدك إزاي؟"),menu());break;
   case"thanks":bot(L("You're welcome! 😊","العفو! 😊"),menu());break;
   }
@@ -206,9 +205,9 @@ function answer(q){
     var ctl=new AbortController();setTimeout(function(){ctl.abort()},20000);
     fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl.signal,body:JSON.stringify({lang:AR?"ar":"en",page:location.pathname,history:hist.slice(-10),message:q})})
       .then(function(r){if(!r.ok)throw 0;return r.json()})
-      .then(function(d){t.remove();if(!d||!d.reply)throw 0;
+      .then(function(d){t.remove();if(!d||!d.reply||/whatsapp|واتساب|wa\.me|(?:\+?971[\s-]*|0)55[\s-]*797[\s-]*1520/i.test(d.reply))throw 0;
         var html=esc(d.reply).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
-        var chips=(d.links||[]).slice(0,3).map(function(l){return{t:l.t,href:l.href}});chips.push(waChip());bot(html,chips)})
+        var chips=(d.links||[]).filter(function(l){return l&&typeof l.href==="string"&&l.href.startsWith("/")&&!l.href.startsWith("//")}).slice(0,3).map(function(l){return{t:l.t,href:l.href}});chips.push(waChip());bot(html,chips)})
       .catch(function(){t.remove();local(q)});
     return;
   }
@@ -223,7 +222,7 @@ function local(q){
     var hits=searchHelp(q);
     if(hits.length===1){showArticle(hits[0]);return}
     if(hits.length){bot(L("These look close to your problem. Pick one:","دي أقرب حاجات لمشكلتك، اختار واحدة:"),hits.map(function(h){return{t:L(h.en.t,h.ar.t),a:"fix",v:h.id}}).concat([waChip()]));return}
-    bot(L("I'm not sure I understood. Choose a topic, or send it to our engineer on WhatsApp and we'll reply.","مش متأكد إني فهمت. اختار موضوع، أو ابعتها للمهندس على واتساب وهنرد عليك."),menu().concat([waChip()]));
+    bot(L("I'm not sure I understood. Choose a topic, or send it to our engineer by email and we'll reply.","مش متأكد إني فهمت. اختار موضوع، أو ابعتها للمهندس بالبريد الإلكتروني وهنرد عليك."),menu().concat([waChip()]));
   });
 }
 window.QT_ASSIST_OPEN=open;

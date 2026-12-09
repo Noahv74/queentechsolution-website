@@ -196,8 +196,8 @@ footer{padding-block:28px 40px;color:var(--dim);font:500 .74rem var(--f-mono)}
   <div id="app" translate="no"></div>
 
   <div class="ask">
-    <p><b>Code not here, or still not working?</b> Send us a photo of the display and the board on WhatsApp and our engineer will tell you the fix.</p>
-    <a class="btn btn-wa" id="askwa" href="https://wa.me/971557971520" target="_blank" rel="noopener">Send a photo on WhatsApp</a>
+    <p><b>Code not here, or still not working?</b> Send us a photo of the display and the board by email and our engineer will tell you the fix.</p>
+    <a class="btn btn-wa" id="askwa" href="mailto:sales@queentechsolution.info">Send a photo by email</a>
   </div>
   <p class="disc">Taken from the makers' installation manuals. Steps marked "Field tip" come from our own site experience. Always follow your model's manual and work safely: isolate power before touching the board.</p>
 </main>
@@ -206,12 +206,12 @@ footer{padding-block:28px 40px;color:var(--dim);font:500 .74rem var(--f-mono)}
 <script>
 (function(){
 "use strict";
-var B=window.QT_BOARDS||[],ar=window.QT_LANG==="ar",WA="971557971520";
+var B=window.QT_BOARDS||[],ar=window.QT_LANG==="ar";
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function T(p){return p?(ar?p[1]:p[0]):""}
-var L=ar?{s1:"اختار الماركة",s2:"اختار موديل الكارت",s3:"اكتب الكود اللي على الشاشة",s3t:"اختار اللي شايفه",find:"ابحث بموديل البوابة: GT4، Giotto، Moovi…",brands:"الماركات",go:"اعرض الحل",ph:"مثلاً E7",all:"كل الأكواد في الكارت ده:",why:"المعنى",fix:"الحل خطوة بخطوة",m:"من الدليل",g:"نصيحة فنية",safety:"⚠️ قبل ما تبدأ: الأمان",vids:"فيديوهات",yt:"ابحث في يوتيوب عن",manual:"دليل الشركة",wa:"لسه مش شغالة؟ ابعتلنا على واتساب",ok:"✅ اتحلت",copy:"نسخ الرابط",copied:"تم النسخ ✓",none:"الكود ده مش موجود في الكارت ده.",near:"تقصد:",check:"اتأكد إن موديل الكارت صح، أو ابعتلنا صورة الشاشة.",models:"البوابات",shows:"الشاشة",noboard:"مفيش كارت بالاسم ده. جرّب اسم تاني أو ابعتلنا صورة.",thanks:"ممتاز! 🎉 لو الصفحة ساعدتك، ابعتها لزمايلك الفنيين.",msg:"مرحباً كوين تك، محتاج مساعدة في بوابة ",pend:"لسه بنجمع الأكواد",board:"كارت",x:"x = أي رقم"}
-            :{s1:"Choose the brand",s2:"Choose the board model",s3:"Type the code on the display",s3t:"Pick what you see",find:"Search by barrier model: GT4, Giotto, Moovi…",brands:"Brands",go:"Show the fix",ph:"e.g. E7",all:"All codes on this board:",why:"What it means",fix:"Fix it step by step",m:"Manual",g:"Field tip",safety:"⚠️ Before you start: safety",vids:"Videos",yt:"Search YouTube for",manual:"Maker's manual",wa:"Still not working? Ask us on WhatsApp",ok:"✅ That fixed it",copy:"Copy link",copied:"Copied ✓",none:"This code isn't on this board.",near:"Did you mean:",check:"Check the board model is right, or send us a photo of the display.",models:"Barriers",shows:"Display",noboard:"No board matches. Try another name or send us a photo.",thanks:"Great! 🎉 If this page helped, share it with your technician friends.",msg:"Hello Queen Tech, I need help with a ",pend:"codes being collected",board:"board",x:"x = any digit"};
+var L=ar?{s1:"اختار الماركة",s2:"اختار موديل الكارت",s3:"اكتب الكود اللي على الشاشة",s3t:"اختار اللي شايفه",find:"ابحث بموديل البوابة: GT4، Giotto، Moovi…",brands:"الماركات",go:"اعرض الحل",ph:"مثلاً E7",all:"كل الأكواد في الكارت ده:",why:"المعنى",fix:"الحل خطوة بخطوة",m:"من الدليل",g:"نصيحة فنية",safety:"⚠️ قبل ما تبدأ: الأمان",vids:"فيديوهات",yt:"ابحث في يوتيوب عن",manual:"دليل الشركة",wa:"لسه مش شغالة؟ ابعتلنا بالبريد الإلكتروني",ok:"✅ اتحلت",copy:"نسخ الرابط",copied:"تم النسخ ✓",none:"الكود ده مش موجود في الكارت ده.",near:"تقصد:",check:"اتأكد إن موديل الكارت صح، أو ابعتلنا صورة الشاشة.",models:"البوابات",shows:"الشاشة",noboard:"مفيش كارت بالاسم ده. جرّب اسم تاني أو ابعتلنا صورة.",thanks:"ممتاز! 🎉 لو الصفحة ساعدتك، ابعتها لزمايلك الفنيين.",msg:"مرحباً كوين تك، محتاج مساعدة في بوابة ",pend:"لسه بنجمع الأكواد",board:"كارت",x:"x = أي رقم"}
+            :{s1:"Choose the brand",s2:"Choose the board model",s3:"Type the code on the display",s3t:"Pick what you see",find:"Search by barrier model: GT4, Giotto, Moovi…",brands:"Brands",go:"Show the fix",ph:"e.g. E7",all:"All codes on this board:",why:"What it means",fix:"Fix it step by step",m:"Manual",g:"Field tip",safety:"⚠️ Before you start: safety",vids:"Videos",yt:"Search YouTube for",manual:"Maker's manual",wa:"Still not working? Ask us by email",ok:"✅ That fixed it",copy:"Copy link",copied:"Copied ✓",none:"This code isn't on this board.",near:"Did you mean:",check:"Check the board model is right, or send us a photo of the display.",models:"Barriers",shows:"Display",noboard:"No board matches. Try another name or send us a photo.",thanks:"Great! 🎉 If this page helped, share it with your technician friends.",msg:"Hello Queen Tech, I need help with a ",pend:"codes being collected",board:"board",x:"x = any digit"};
 
 /* ---------- code matching ---------- */
 function digits(s){return String(s).replace(/[٠-٩]/g,function(d){return"٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[۰-۹]/g,function(d){return"۰۱۲۳۴۵۶۷۸۹".indexOf(d)})}
@@ -310,7 +310,7 @@ function showResult(){
 }
 function waHref(what){
   var s=L.msg+(st.b?st.b.name:"")+(st.d?" – "+st.d.name:"")+(what?": "+what:"")+"\n"+location.origin+location.pathname+location.hash;
-  return"https://wa.me/"+WA+"?text="+encodeURIComponent(s);
+  return"mailto:sales@queentechsolution.info?subject=Queen%20Tech%20enquiry&body="+encodeURIComponent(s);
 }
 function draw(){
   crumbs();

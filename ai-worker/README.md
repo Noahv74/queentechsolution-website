@@ -5,7 +5,7 @@ walks customers through fixes from the Help centre and sends them to WhatsApp.
 This worker adds a real AI brain for free-text questions. The API key stays secret on Cloudflare.
 
 ## 1. Get an Anthropic API key
-1. Go to https://console.anthropic.com and sign up (use noah@queentechsolution.info).
+1. Go to https://console.anthropic.com and sign up.
 2. Billing → add a card and a small credit (you set the limit).
 3. API keys → Create key → copy it (starts with `sk-ant-`). Keep it private.
 

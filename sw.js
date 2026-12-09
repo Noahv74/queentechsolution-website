@@ -1,7 +1,7 @@
 /* Queen Tech service worker: lets the site work as an app and keeps visited pages
    available offline. Always tries the network first, so prices and offers stay fresh.
    Change VERSION when the list of core files changes. */
-const VERSION = "qt-2026-11-13b";
+const VERSION = "qt-2026-12-09-email";
 const FONTS = "qt-fonts";
 const CORE = [
   "/offline.html",
@@ -60,7 +60,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.origin !== self.location.origin) return;                 // Firebase, WhatsApp, YouTube… go straight to the network
+  if (url.origin !== self.location.origin) return;                 // Firebase and YouTube… go straight to the network
   if (/\.(apk|aab|zip)$/i.test(url.pathname)) return;               // never cache app downloads
   if (/^\/(android|ai-worker)\//.test(url.pathname)) return;
 

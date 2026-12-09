@@ -1,7 +1,7 @@
 /* Arabic for system.html (QR system card) */
 QT_AR.add({
   "System Card: Warranty, Service History & Support | Queen Tech":"بطاقة النظام: الضمان وسجل الصيانة والدعم | كوين تك",
-  "System card":"بطاقة النظام","WhatsApp":"واتساب","Queen Tech system card":"بطاقة نظام كوين تك",
+  "System card":"بطاقة النظام","Email us":"راسلنا بالبريد الإلكتروني","Queen Tech system card":"بطاقة نظام كوين تك",
   "Your system,":"نظامك،","one scan away.":"على بُعد مسحة واحدة.",
   "Every system we install has a Queen Tech sticker with a QR code. Scan it to see the install date, warranty, next service and history, and to report a problem in one tap.":"كل نظام نركّبه عليه ملصق كوين تك برمز QR. امسحه لترى تاريخ التركيب والضمان وموعد الصيانة القادمة والسجل، ولتبلّغ عن مشكلة بلمسة واحدة.",
   "Brand":"الماركة","Model":"الموديل","Installed":"تاريخ التركيب","Warranty":"الضمان","Next service":"الصيانة القادمة","Care Plan":"خطة الصيانة",
@@ -11,7 +11,7 @@ QT_AR.add({
   "Open":"افتح","Before you call":"قبل أن تتصل",
   "Check the power: is the recorder, panel or barrier light on?":"تأكد من الكهرباء: هل ضوء جهاز التسجيل أو اللوحة أو البوابة يعمل؟",
   "Restart the internet router if the app can't connect.":"أعد تشغيل راوتر الإنترنت إذا لم يتصل التطبيق.",
-  "Send us a photo or short video of the problem on WhatsApp.":"أرسل لنا صورة أو فيديو قصير للمشكلة على واتساب.",
+  "Send us a photo or short video of the problem by email.":"أرسل لنا صورة أو فيديو قصير للمشكلة بالبريد الإلكتروني.",
   "Help centre":"مركز المساعدة","Keep it running":"حافظ على عمله",
   "With a Care Plan we visit on a schedule, check everything and fix small issues before they become big ones.":"مع خطة الصيانة نزورك بجدول ثابت ونفحص كل شيء ونصلح المشاكل الصغيرة قبل أن تكبر.",
   "CCTV cameras":"كاميرات المراقبة","Access control":"نظام الدخول","Parking barrier":"بوابة المواقف","Network and Wi-Fi":"الشبكة والواي فاي","Video intercom":"الإنتركم المرئي","System":"النظام",
@@ -20,8 +20,8 @@ QT_AR.add({
   "Hi Queen Tech, I have a problem with my system:":"مرحباً كوين تك، عندي مشكلة في نظامي:","Problem:":"المشكلة:",
   "Hi Queen Tech, I'd like to book a service visit for my system:":"مرحباً كوين تك، أريد حجز زيارة صيانة لنظامي:",
   "Please type the 10-letter ID under the QR code.":"اكتب الرقم المكوّن من 10 خانات تحت رمز QR.",
-  "System cards are not available right now. Please message us on WhatsApp.":"بطاقات الأنظمة غير متاحة الآن. راسلنا على واتساب من فضلك.",
-  "Opening…":"جاري الفتح…","We couldn't find this ID. Check it, or message us on WhatsApp.":"لم نجد هذا الرقم. تأكد منه، أو راسلنا على واتساب.",
+  "System cards are not available right now. Please message us by email.":"بطاقات الأنظمة غير متاحة الآن. راسلنا بالبريد الإلكتروني من فضلك.",
+  "Opening…":"جاري الفتح…","We couldn't find this ID. Check it, or message us by email.":"لم نجد هذا الرقم. تأكد منه، أو راسلنا بالبريد الإلكتروني.",
   "A camera shows no picture: check the cable at the camera and the recorder.":"كاميرا بدون صورة: افحص السلك عند الكاميرا وعند جهاز التسجيل.",
   "The app says offline: restart the router, then the recorder.":"التطبيق يقول غير متصل: أعد تشغيل الراوتر ثم جهاز التسجيل.",
   "Recording stopped: the hard disk may be full or failing. Message us.":"توقف التسجيل: قد يكون الهارد ديسك ممتلئاً أو تالفاً. راسلنا.",

@@ -212,7 +212,7 @@ footer a{color:var(--muted)}
         <label>Company name<input name="company" maxlength="80" required></label>
         <label>Trade licence no. <i>(optional)</i><input name="licence" maxlength="40"></label>
         <label>Your name<input name="name" maxlength="60" required></label>
-        <label>Mobile / WhatsApp<input name="phone" type="tel" maxlength="30" placeholder="05x xxx xxxx" required></label>
+        <label>Mobile<input name="phone" type="tel" maxlength="30" placeholder="05x xxx xxxx" required></label>
         <label>Loaner needed<select name="type" id="typeSel" translate="no"></select></label>
         <label>Repair code <i>(if you have one)</i><input name="repair" maxlength="12" placeholder="QT-XXXX-XXXX" style="text-transform:uppercase"></label>
         <label>Needed from<input name="from" type="date"></label>
@@ -229,7 +229,7 @@ footer a{color:var(--muted)}
     <span class="k">Loaner terms</span>
     <ul>
       <li>Free for business customers while their device is being repaired by Queen Tech.</li>
-      <li>Subject to availability. We confirm by WhatsApp before you come.</li>
+      <li>Subject to availability. Wait for confirmation before you come.</li>
       <li>Please have a copy of your trade licence and the Emirates ID of the person collecting.</li>
       <li>Return the loaner with its charger and accessories when you collect your repaired device.</li>
       <li>Don't keep personal files on it: we wipe every loaner when it comes back.</li>
@@ -237,16 +237,16 @@ footer a{color:var(--muted)}
     </ul>
   </section>
 </main>
-<footer class="wrap">Queen Tech Solutions · <a href="/">Home</a> · <a href="/track.html">Track a repair</a> · <a href="/contact.html">Contact</a> · <span>Open every day 10am–10pm · Urgent: +971 55 797 1520</span></footer>
+<footer class="wrap">Queen Tech Solutions · <a href="/">Home</a> · <a href="/track.html">Track a repair</a> · <a href="/contact.html">Contact</a> · <span>Open every day 10am–10pm</span></footer>
 
 <script type="module">
 import { listLoaners, requestLoan, TYPES } from "/qt-loans.js";
-const ar = window.QT_LANG === "ar", $ = id => document.getElementById(id), WA = "971557971520";
+const ar = window.QT_LANG === "ar", $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const TN = ar ? { laptop: "لابتوب", router: "راوتر واي فاي", nvr: "جهاز تسجيل كاميرات (NVR)", other: "حاجة تانية" } : { laptop: "Laptop", router: "Wi-Fi router", nvr: "CCTV recorder (NVR)", other: "Something else" };
 const IC = { laptop: "💻", router: "📶", nvr: "📹" };
-const L = ar ? { free: "متاح الآن", none: "مفيش متاح دلوقتي – اطلب وهنبلغك أول ما يرجع واحد", ask: "اطلب وهنأكدلك التوفر", need: "اكتب اسم الشركة واسمك ورقم موبايل صحيح، ووافق على الشروط.", sending: "جاري الإرسال…", ok: "وصلنا طلبك! هنأكدلك على واتساب. ممكن كمان تبعته لنا مباشرة:", wa: "ابعت على واتساب", fail: "مقدرناش نحفظ الطلب دلوقتي، ابعته لنا على واتساب:", msg: "مرحباً كوين تك، محتاج جهاز بديل (QuickSwap):" }
-             : { free: "available now", none: "none free right now – request and we'll tell you as soon as one is back", ask: "request and we'll confirm availability", need: "Please enter the company, your name and a valid mobile, and tick the terms.", sending: "Sending…", ok: "Request received! We'll confirm on WhatsApp. You can also send it to us directly:", wa: "Send on WhatsApp", fail: "We couldn't save the request right now. Send it to us on WhatsApp:", msg: "Hello Queen Tech, I need a loaner device (QuickSwap):" };
+const L = ar ? { free: "متاح الآن", none: "مفيش متاح دلوقتي – اطلب وهنبلغك أول ما يرجع واحد", ask: "اطلب وهنأكدلك التوفر", need: "اكتب اسم الشركة واسمك ورقم موبايل صحيح، ووافق على الشروط.", sending: "جاري الإرسال…", ok: "وصلنا طلبك. راسلنا بالبريد الإلكتروني لتأكيد التوفر:", wa: "ابعت بالبريد الإلكتروني", fail: "مقدرناش نحفظ الطلب دلوقتي، ابعته لنا بالبريد الإلكتروني:", msg: "مرحباً كوين تك، محتاج جهاز بديل (QuickSwap):" }
+             : { free: "available now", none: "none free right now – request and we'll tell you as soon as one is back", ask: "request and we'll confirm availability", need: "Please enter the company, your name and a valid mobile, and tick the terms.", sending: "Sending…", ok: "Request received. Email us to confirm availability:", wa: "Send by email", fail: "We couldn't save the request right now. Send it to us by email:", msg: "Hello Queen Tech, I need a loaner device (QuickSwap):" };
 $("typeSel").innerHTML = TYPES.map(t => '<option value="' + t + '">' + esc(TN[t]) + '</option>').join("");
 const q = new URLSearchParams(location.search), f = $("lf");
 if (q.get("repair")) f.elements.repair.value = q.get("repair").toUpperCase();
@@ -266,7 +266,7 @@ f.addEventListener("submit", async e => {
   if (!v("company") || !v("name") || v("phone").replace(/\D/g, "").length < 9 || !f.elements.ok.checked) { m.textContent = L.need; return; }
   const r = { company: v("company"), licence: v("licence"), name: v("name"), phone: v("phone"), type: v("type"), repair: v("repair"), from: v("from"), notes: v("notes"), lang: ar ? "ar" : "en" };
   const txt = [L.msg, (ar ? "الشركة: " : "Company: ") + r.company + (r.licence ? " (" + r.licence + ")" : ""), (ar ? "الاسم: " : "Name: ") + r.name + " · " + r.phone, (ar ? "الجهاز البديل: " : "Loaner: ") + TN[r.type], r.repair ? (ar ? "كود الإصلاح: " : "Repair code: ") + r.repair : "", r.from ? (ar ? "من يوم: " : "From: ") + r.from : "", r.notes].filter(Boolean).join("\n");
-  const waBtn = '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(txt) + '">' + esc(L.wa) + '</a>';
+  const waBtn = '<a class="btn btn-wa" target="_blank" rel="noopener" href="mailto:sales@queentechsolution.info?subject=Queen%20Tech%20enquiry&body=' + encodeURIComponent(txt) + '">' + esc(L.wa) + '</a>';
   m.textContent = L.sending; f.querySelector("button[type=submit]").disabled = true;
   try {
     await Promise.race([requestLoan(r), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 9000))]);

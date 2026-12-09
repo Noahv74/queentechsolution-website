@@ -11,7 +11,7 @@ QT_AR.add({
   "Fast delivery across the UAE":"توصيل سريع في كل الإمارات","Electronics, phones and more":"إلكترونيات وموبايلات وأكثر",
   "Online and in hypermarkets":"أونلاين وفي الهايبرماركت","See what it looks like":"شاهد شكله","Photos":"الصور","Open":"افتح",
   "Want it supplied and installed?":"تريد أن نوفّره ونركّبه؟","Want us to find it for you?":"تريد أن نبحث عنه لك؟",
-  "Ask Queen Tech on WhatsApp":"اسأل كوين تك على واتساب",
+  "Ask Queen Tech by email":"اسأل كوين تك بالبريد الإلكتروني",
   "System Check":"فحص النظام",
   "All websites":"كل المواقع","Every site that sells it in the UAE":"كل المواقع التي تبيعه في الإمارات",
   "Electronics stores across the UAE":"محلات إلكترونيات في كل الإمارات","Electronics and gadgets":"إلكترونيات وأجهزة",

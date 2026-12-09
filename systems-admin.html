@@ -204,7 +204,7 @@ $("rows").addEventListener("click", e => { const b = e.target.closest(".row"); i
 
 function qrSvg(text) { const q = qrcode(0, "M"); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
 function sticker(s) {
-  return '<div class="q">' + qrSvg(url(s.id)) + '</div><div class="b">QUEEN TECH</div><div class="s">Scan for service · امسح للصيانة<br>+971 55 797 1520</div><div class="i">' + s.id + "</div>";
+  return '<div class="q">' + qrSvg(url(s.id)) + '</div><div class="b">QUEEN TECH</div><div class="s">Scan for service · امسح للصيانة<br>customercare@qts.ae</div><div class="i">' + s.id + "</div>";
 }
 function uae(p) { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("00")) d = d.slice(2); if (d.startsWith("0")) d = "971" + d.slice(1); if (d.length === 9 && d[0] === "5") d = "971" + d; return d; }
 function open(id) {

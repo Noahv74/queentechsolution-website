@@ -27,7 +27,7 @@ QT_AR.add({
   "Recommended setup with a fixed price":"الحل المقترح بسعر ثابت","3 floors or more, or open spaces":"3 طوابق أو أكثر، أو مساحات مفتوحة",
   "Full signal map and floor plan":"خريطة إشارة كاملة على المخطط","Access point positions marked":"تحديد أماكن نقاط الوصول",
   "Cabling plan and fixed price":"خطة التمديدات وسعر ثابت","Fee taken off the installation":"الرسوم تُخصم من سعر التركيب",
-  "Your place":"مكانك","We confirm the visit time and price on WhatsApp.":"نؤكد موعد الزيارة والسعر على واتساب.",
+  "Your place":"مكانك","We confirm the visit time and price by email.":"نؤكد موعد الزيارة والسعر بالبريد الإلكتروني.",
   "Size":"المساحة","Floors":"الطوابق","4 or more":"4 أو أكثر","Shop or restaurant":"محل أو مطعم","Hotel or building":"فندق أو بناية",
   "What's wrong?":"ما المشكلة؟","Dead zones":"مناطق بدون إشارة","Slow speed":"سرعة بطيئة","Keeps dropping":"ينقطع باستمرار",
   "Too many devices":"أجهزة كثيرة","Video calls freeze":"مكالمات الفيديو تعلّق","CCTV goes offline":"الكاميرات تفصل",

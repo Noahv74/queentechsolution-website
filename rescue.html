@@ -102,7 +102,7 @@ html[lang=ar] .err .kind{font-family:var(--f-body);letter-spacing:0;font-size:.7
       <div class="cats" id="cats" role="group" aria-label="Filter by type"></div>
     </div>
     <div class="errs" id="errs" role="group" aria-label="Choose your error"></div>
-    <p class="none" id="none" hidden>No match. Pick the closest one, or send us the exact error on WhatsApp and we'll tell you what it means.</p>
+    <p class="none" id="none" hidden>No match. Pick the closest one, or send us the exact error through the contact page and we'll tell you what it means.</p>
 
     <div class="fix" id="fix" hidden tabindex="-1">
       <span class="tag" id="f-cat">Anti-cheat</span>
@@ -127,7 +127,7 @@ html[lang=ar] .err .kind{font-family:var(--f-body);letter-spacing:0;font-size:.7
             <div class="field" id="adWrap"><label for="adId">AnyDesk address (optional)</label><input id="adId" inputmode="numeric" autocomplete="off" placeholder="123 456 789" maxlength="14"></div>
             <div class="field"><label for="dev">Device</label><select id="dev"><option>Gaming PC (desktop)</option><option>Gaming laptop</option><option>Normal PC / laptop</option></select></div>
           </div>
-          <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg><span id="f-send">Send on WhatsApp and get it fixed</span></button>
+          <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg><span id="f-send">Send by email and get it fixed</span></button>
           <a class="btn btn-line" href="/gamers.html#pick">Watch the AnyDesk video guide</a>
           <p class="safe">We tell you the price before we connect. We never ask for passwords, bank or card details.</p>
         </form>
@@ -165,12 +165,11 @@ html[lang=ar] .err .kind{font-family:var(--f-body);letter-spacing:0;font-size:.7
 
 <footer class="pfoot wrap">Queen Tech Solutions · Dubai and Abu Dhabi · <a href="/">Home</a> · <a href="/gamers.html">Gamers &amp; PC</a> · <a href="/games.html">Arcade</a> · <a href="/contact.html">Contact</a> · <span>Game, anti-cheat and AnyDesk names are trademarks of their owners. We are not affiliated with them.</span></footer>
 
-<a class="wa-float" href="https://wa.me/971557971520" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg></a>
+<a class="wa-float" href="mailto:customercare@qts.ae" aria-label="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
 
 <script>
 (function(){
 "use strict";
-var WA="971557971520";
 var t=window.t||function(s){return s};
 var CATS=[["all","All"],["ac","Anti-cheat"],["crash","Crashes and DirectX"],["perf","FPS and lag"],["ctrl","Controllers and wheels"],["win","Windows and launchers"],["hw","Hardware"]];
 /* k: online = we can fix online, hw = needs a visit. Steps are safe for anyone to try. */
@@ -278,7 +277,7 @@ function pick(id,scroll){
   document.getElementById("f-side-h").textContent=t(hw?"Book a hardware check":"Still not working?");
   document.getElementById("f-side-p").textContent=t(hw?"We repair gaming PCs and laptops in Dubai and Abu Dhabi. Send the details and we'll reply with a time and price.":"Our engineer connects with AnyDesk and fixes it while you watch. You can stop the session at any time.");
   document.getElementById("f-any").hidden=hw;document.getElementById("adWrap").hidden=hw;
-  document.getElementById("f-send").textContent=t(hw?"Book on WhatsApp":"Send on WhatsApp and get it fixed");
+  document.getElementById("f-send").textContent=t(hw?"Book by email":"Send by email and get it fixed");
   var fx=document.getElementById("fix");fx.hidden=false;
   try{history.replaceState(null,"","#"+id)}catch(e){}
   if(scroll)fx.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
@@ -295,7 +294,7 @@ document.getElementById("f-form").addEventListener("submit",function(e){
   L.push(t("Device:")+" "+t(d.options[d.selectedIndex].text));
   if(!hw)L.push(a?t("AnyDesk address:")+" "+a.replace(/(\d{3})(?=\d)/g,"$1 "):t("AnyDesk address: I will send it when you are ready."));
   L.push(t("I already tried the steps on your website."));
-  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(L.join("\n")),"_blank","noopener");
+  location.href = "mailto:customercare@qts.ae?subject=Queen%20Tech%20support&body="+encodeURIComponent(L.join("\n"));
 });
 draw();
 var h=location.hash.slice(1);if(h&&ERR.some(function(e){return e.id===h}))pick(h,false);

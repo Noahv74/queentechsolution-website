@@ -1,7 +1,7 @@
 /* Queen Tech – instant price check / hardware list (uses prices.js) */
 (function(){
 "use strict";
-var P=window.QT_PRICES,I=P.items,L=P.labour,B=P.brands,WA="971557971520";
+var P=window.QT_PRICES,I=P.items,L=P.labour,B=P.brands;
 var BRAND_KEYS=["hikvision","dahua","honeywell","infinique","zkteco"];
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -236,9 +236,9 @@ function calc(){
   if($("withtools").checked&&hw){var tl2=P.tools.common.concat(P.tools[{office:"cctv",home:v("sys")==="wired"?"cctv":"home",access:"access",network:"network",barrier:"barrier"}[state.goal]]||[]);last.text=last.text.concat(["","Tools & consumables:"],tl2.map(function(t){return"- "+t}))}
   last.text.push("","Made with queentechsolution.info/price.html");
   var waTxt=hw?last.text:["Hello Queen Tech, I used your price check.",info.title+": "+info.summary,"Brand: "+brandTxt,"Estimated total: AED "+money(r2(eT+lT))+" (equipment AED "+money(eT)+(pend?" + "+pend+" on request":"")+" + installation AED "+money(lT)+")",""].concat(hwLines).concat(["","Please contact me to book a site visit."]);
-  $("wa").href=(hw?"https://wa.me/?text=":"https://wa.me/"+WA+"?text=")+encodeURIComponent(waTxt.join("\n"));
+  $("wa").href=(hw?"mailto:?subject=Queen%20Tech%20equipment%20list&body=":"mailto:sales@queentechsolution.info?subject=Queen%20Tech%20enquiry&body=")+encodeURIComponent(waTxt.join("\n"));
   window.QT_LAST_QUOTE={type:hw?"price-list":"price-pdf",title:info.title+(hw?" · hardware list":""),summary:info.summary+" · "+brandTxt,total:hw?null:r2(eT+lT),data:{text:(hw?last.text:waTxt).join("\n"),goal:state.goal,brand:state.brand}};
-  $("wa").lastChild.textContent=hw?"Send list on WhatsApp":"Book this on WhatsApp";
+  $("wa").lastChild.textContent=hw?"Send list by email":"Book this by email";
 }
 
 /* ---------- events ---------- */

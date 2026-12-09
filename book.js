@@ -1,6 +1,5 @@
 /* Queen Tech – small helpers shared by the booking and plan pages. Needs /plans.js and /i18n.js first. */
 (function () {
-  var WA = "971557971520";
   var tt = function (s) { return window.t ? window.t(s) : s; };
   function ar() { return document.documentElement.lang === "ar"; }
   function aed(n) {
@@ -23,7 +22,10 @@
         return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
       });
     },
-    wa: function (text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); },
+    email: function (text, channel) {
+      var inbox = channel === "support" ? "customercare@qts.ae" : "sales@queentechsolution.info";
+      return "mailto:" + inbox + "?subject=Queen%20Tech%20enquiry&body=" + encodeURIComponent(text);
+    },
     /* single-choice button group: <div data-pick="name"><button data-v="..."> */
     pick: function (box, onChange) {
       box.addEventListener("click", function (e) {

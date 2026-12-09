@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Queen Tech Solutions",
   "short_name": "Queen Tech",
-  "description": "CCTV, access control, networks, IT and gaming PC help in Dubai & Abu Dhabi: instant prices, free tools, help centre and WhatsApp support. English & Arabic.",
+  "description": "CCTV, access control, networks, IT and gaming PC help in Dubai & Abu Dhabi: instant prices, free tools, help centre and email support. English & Arabic.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

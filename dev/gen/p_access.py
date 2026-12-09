@@ -31,7 +31,7 @@ html[lang=ar] .ln.h{font-family:var(--f-body);letter-spacing:0;font-size:.82rem}
     <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/tools.html">Tools &amp; Help</a><span>/</span><span>Access &amp; barrier planner</span></div>
     <span class="tag">Free tool · Dubai · Abu Dhabi</span>
     <h1>Plan your access control <em>and parking barrier.</em></h1>
-    <p class="lede">Tell us how many doors and parking lanes you want to control and how people should get in. You'll see the equipment you need and an estimated price with installation, then send the plan to us on WhatsApp.</p>
+    <p class="lede">Tell us how many doors and parking lanes you want to control and how people should get in. You'll see the equipment you need and an estimated price with installation, then send the plan to us by email.</p>
   </section>
 
   <section class="sec" id="tool" style="border-bottom:0">
@@ -98,7 +98,7 @@ html[lang=ar] .ln.h{font-family:var(--f-body);letter-spacing:0;font-size:.82rem}
           <div class="lines" id="lines"></div>
           <div class="total"><span>Estimated total</span><b id="tot">–</b></div>
           <p class="fine" id="tot-n">Equipment at the lowest UAE shop prices we found, plus our installation. Cabling over 20 m per door, trenching and civil work are quoted after a free site visit.</p>
-          <div class="cta-row" style="margin-top:14px"><a class="btn btn-wa" id="wa" href="#" target="_blank" rel="noopener">Send my plan on WhatsApp</a><a class="btn btn-line" href="/contact.html">Free site visit</a></div>
+          <div class="cta-row" style="margin-top:14px"><a class="btn btn-wa" id="wa" href="#" target="_blank" rel="noopener">Send my plan by email</a><a class="btn btn-line" href="/contact.html">Free site visit</a></div>
         </div>
       </aside>
     </div>
@@ -117,7 +117,7 @@ html[lang=ar] .ln.h{font-family:var(--f-body);letter-spacing:0;font-size:.82rem}
   <section class="sec" style="border-bottom:0">
     <div class="cta-box">
       <div><h2>Want the exact price?</h2><p>We visit, check the doors and the road, and give you a fixed quote. The visit is free.</p></div>
-      <div class="acts"><a class="btn btn-wa" href="https://wa.me/971557971520?text=Hi%20Queen%20Tech%2C%20I%27d%20like%20a%20free%20site%20visit%20for%20access%20control" target="_blank" rel="noopener">Book a free site visit</a><a class="btn btn-line" href="/access-control-dubai.html">Access control service</a><a class="btn btn-line" href="/gate-barrier-installation.html">Barrier service</a></div>
+      <div class="acts"><a class="btn btn-wa" href="mailto:sales@queentechsolution.info?subject=Queen%20Tech%20enquiry&body=Hi%20Queen%20Tech%2C%20I%27d%20like%20a%20free%20site%20visit%20for%20access%20control">Book a free site visit</a><a class="btn btn-line" href="/access-control-dubai.html">Access control service</a><a class="btn btn-line" href="/gate-barrier-installation.html">Barrier service</a></div>
     </div>
   </section>
 '''
@@ -189,7 +189,7 @@ SCRIPT = '''
     msg.push(t("Brand") + ": " + B.label($("brand"), brand));
     msg.push(t("Estimated total") + ": " + B.aed(eq + lab));
     msg.push(t("Please send me a fixed quote."));
-    $("wa").href = B.wa(msg.join("\\n"));
+    $("wa").href = B.email(msg.join("\\n"));
   }
   ["what", "method", "open", "brand"].forEach(function (id) { B.pick($(id), calc); });
   ["att", "qrv"].forEach(function (id) { $(id).addEventListener("change", calc); });
