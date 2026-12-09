@@ -1,0 +1,10 @@
+status=success
+commit=2ccf6808f3e78765ebe82e9650efdc367ea07d03
+Wed Dec  9 14:12:05 UTC 2026
+total 2324
+drwxr-xr-x  2 runner runner    4096 Dec  9 14:12 .
+drwxrwxrwt 13 root   root      4096 Dec  9 14:12 ..
+-rw-r--r--  1 runner runner 1148475 Dec  9 14:12 app-release-unsigned.apk
+-rw-r--r--  1 runner runner 1211538 Dec  9 14:12 app-release.aab
+-rw-r--r--  1 runner runner      92 Dec  9 14:12 build-info.txt
+-rw-r--r--  1 runner runner    3620 Dec  9 14:12 build.log
