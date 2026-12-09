@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000F0F">
+<title>Delivery status | Queen Tech Solutions</title>
+<link rel="icon" href="/icon.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/pages.css">
+<script src="/i18n.js"></script>
+<script src="/i18n/ar-common.js"></script>
+<script src="/i18n/ar-delivery.js"></script>
+<script src="/qt-auth-config.js"></script>
+<style>
+.delivery { min-height: calc(100vh - 160px); padding-block-end: 48px }
+.delivery-form { max-width: 520px; margin-block: 18px }
+.delivery-form label { display: block; font-weight: 700; margin-block-end: 5px }
+.lookup { display: flex; flex-wrap: wrap; gap: 8px }
+.lookup input { flex: 1 1 200px; min-width: 0; border: 1px solid var(--line-2); border-radius: 4px; padding: 12px; color: var(--ink); background: var(--bg); font: 600 1rem var(--f-mono); text-transform: uppercase }
+.delivery-result { max-width: 520px; margin-block: 12px; border-inline-start: 4px solid var(--gold) }
+.delivery-result[data-state="arrived"] { border-inline-start-color: var(--net); background: var(--net-soft) }
+.delivery-result h2 { font-size: clamp(1.65rem, 5vw, 2.5rem); margin-block-end: 8px }
+.delivery-result p + p { margin-block-start: 6px }
+.delivery-help { margin-block-start: 24px }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Queen Tech Solutions home">
+      <svg class="crown" viewBox="0 0 36 36" aria-hidden="true"><rect x=".5" y=".5" width="35" height="35" rx="5" fill="none" stroke="var(--gold)"/><path d="M8 23.5 L9.6 12.5 L14.4 17.6 L18 10 L21.6 17.6 L26.4 12.5 L28 23.5 Z" fill="var(--gold)"/><rect x="8" y="25.2" width="20" height="2.4" rx="1" fill="var(--gold)"/></svg>
+      <span><b>Queen Tech</b></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a class="lang-tg" data-lang-toggle href="?lang=ar">العربية</a>
+      <a class="btn btn-line" href="/track.html" id="repair-link">Track repair</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap delivery">
+  <section class="phead">
+    <h1>Delivery status</h1>
+    <p class="lede">Enter your FixTrack code to see if your courier has arrived.</p>
+  </section>
+  <form class="delivery-form" id="lookup" autocomplete="off">
+    <label for="repair-code">Repair code</label>
+    <div class="lookup">
+      <input id="repair-code" dir="ltr" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="QT-XXXX-XXXX" maxlength="20" required>
+      <button class="btn btn-gold" type="submit">Check status</button>
+    </div>
+  </form>
+  <div role="status" aria-atomic="true">
+    <p id="feedback"></p>
+    <section class="card delivery-result" id="result" hidden>
+      <h2 id="status"></h2>
+      <p id="detail"></p>
+      <p id="updated" hidden><span>Last courier update</span> <time id="updated-time"></time></p>
+    </section>
+  </div>
+  <p class="delivery-help"><a href="https://wa.me/971557971520" target="_blank" rel="noopener">Need help? Message us on WhatsApp</a></p>
+</main>
+<footer class="pfoot wrap">Queen Tech Solutions</footer>
+<script type="module">
+import { cleanCode, getRepair } from "/qt-repairs.js";
+
+const params = new URLSearchParams(location.search);
+const ar = window.QT_LANG === "ar";
+const lang = ar || params.has("lang") ? (ar ? "&lang=ar" : "&lang=en") : "";
+const dateFormat = new Intl.DateTimeFormat(ar ? "ar-AE" : "en-AE", {
+  dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dubai"
+});
+const $ = id => document.getElementById(id);
+const states = {
+  pending: ["Awaiting courier update", "Queen Tech has yet to confirm the courier’s departure."],
+  on_the_way: ["Courier is on the way", "Please keep your phone nearby in case the courier needs to reach you."],
+  arrived: ["Your courier has arrived", "Please check your entrance or answer your courier’s call."]
+};
+let activeCode = null;
+let requestId = 0;
+let checking = false;
+let displayed = "";
+
+function routeLinks(code) {
+  const suffix = code ? "?c=" + encodeURIComponent(code) + lang : lang.replace("&", "?");
+  history.replaceState(null, "", "/delivery.html" + suffix);
+  $("repair-link").href = "/track.html" + suffix;
+  document.querySelector("[data-lang-toggle]").href =
+    "/delivery.html?" + (code ? "c=" + encodeURIComponent(code) + "&" : "") + "lang=" + (ar ? "en" : "ar");
+}
+
+function showMessage(message) {
+  displayed = "";
+  $("result").hidden = true;
+  $("feedback").textContent = window.t(message);
+}
+
+function showStatus(repair) {
+  const state = Object.hasOwn(states, repair.courierStatus) ? repair.courierStatus : "pending";
+  const timestamp = Number.isFinite(repair.courierUpdated) ? new Date(repair.courierUpdated) : null;
+  const updated = timestamp && Number.isFinite(timestamp.getTime()) ? timestamp.toISOString() : "";
+  const signature = state + updated;
+  if (displayed === signature) return;
+  displayed = signature;
+  $("feedback").textContent = "";
+  $("result").dataset.state = state;
+  $("status").textContent = window.t(states[state][0]);
+  $("detail").textContent = window.t(states[state][1]);
+  $("updated").hidden = !updated;
+  if (updated) {
+    $("updated-time").dateTime = updated;
+    $("updated-time").textContent = dateFormat.format(timestamp);
+  }
+  $("result").hidden = false;
+}
+
+async function check(raw, manual = false) {
+  const code = cleanCode(raw);
+  if (!manual && (!code || checking || document.hidden)) return;
+  const id = ++requestId;
+  activeCode = code;
+  checking = !!code;
+  if (manual) routeLinks(code);
+  if (!code) {
+    showMessage("Enter a code in the format QT-XXXX-XXXX.");
+    return;
+  }
+  if (manual) showMessage("Checking delivery status…");
+  try {
+    const repair = await getRepair(code);
+    if (id !== requestId) return;
+    if (repair) showStatus(repair);
+    else {
+      activeCode = null;
+      showMessage("We couldn’t find that repair code. Check your WhatsApp message or receipt.");
+    }
+  } catch (error) {
+    if (id === requestId) showMessage("Delivery status is temporarily unavailable. Please try again.");
+  } finally {
+    if (id === requestId) checking = false;
+  }
+}
+
+$("lookup").addEventListener("submit", event => {
+  event.preventDefault();
+  check($("repair-code").value, true);
+});
+setInterval(() => check(activeCode), 30000);
+document.addEventListener("visibilitychange", () => check(activeCode));
+const initialCode = params.get("c");
+if (initialCode) {
+  $("repair-code").value = cleanCode(initialCode) || initialCode;
+  check(initialCode, true);
+} else {
+  $("repair-link").href = "/track.html" + lang.replace("&", "?");
+}
+</script>
+</body>
+</html>

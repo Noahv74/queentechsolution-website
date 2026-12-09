@@ -226,12 +226,31 @@ function payWa(r, priv) {
                             : `Hello ${r.first}, Queen Tech here. You can pay for your repair (${amt}) online by card here:\n${u}`;
   return "https://wa.me/" + phoneIntl(priv.phone) + "?text=" + encodeURIComponent(m);
 }
+const COURIER_STATES = {
+  pending: "Awaiting update",
+  on_the_way: "On the way",
+  arrived: "Arrived"
+};
+function deliveryLink(r) {
+  return location.origin + "/delivery.html?c=" + encodeURIComponent(r.code) + (r.lang === "ar" ? "&lang=ar" : "");
+}
+function deliveryWa(r, priv) {
+  const message = r.lang === "ar"
+    ? "معاك كوين تك. تقدر تتابع حالة مندوب التوصيل من هنا:"
+    : "Queen Tech here. Check the latest status of your courier here:";
+  return "https://wa.me/" + phoneIntl(priv.phone) + "?text=" + encodeURIComponent(message + "\n" + deliveryLink(r));
+}
 function card(r) {
   const p = privs[r.code] || {};
   return `<div class="tcard rep" data-c="${esc(r.code)}">
     <div class="thead"><div><b class="code">${esc(r.code)}</b> · <b>${esc(p.name || r.first)}</b> <span class="muted">${esc(p.phone || "")}</span><div class="muted">${esc(r.device)}${r.issue ? " · " + esc(r.issue) : ""} · updated ${esc(when(r.updated))}</div></div>
       <div class="row"><a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(waUpdate(r, p))}">WhatsApp update</a><button class="btn btn-line" data-copy>Copy link</button><a class="btn btn-line" target="_blank" rel="noopener" href="${esc(reviewWa(r, p))}">⭐ Ask for review</a>${(window.QT_SITE || {}).payEndpoint && r.quote != null && r.quote !== "" && !r.collected ? `<a class="btn btn-line" target="_blank" rel="noopener" href="${esc(payWa(r, p))}">💳 Send pay link</a>` : ""}</div></div>
     <div class="stagebar">${ST.map((s, i) => `<button data-stage="${i}" aria-pressed="${i === (r.stage || 0) && !r.collected}" class="${i < (r.stage || 0) || r.collected ? "past" : ""}">${i + 1}. ${s}</button>`).join("")}<button data-collect aria-pressed="${!!r.collected}">✓ Collected</button></div>
+    <div class="grid">
+      <label>Courier status<select data-courier>${Object.entries(COURIER_STATES).map(([key, title]) => `<option value="${key}"${key === (r.courierStatus || "pending") ? " selected" : ""}>${title}</option>`).join("")}</select></label>
+      <div class="row"><button class="btn btn-gold" type="button" data-save-courier>Update courier</button><a class="btn btn-line" href="${esc(deliveryLink(r))}" target="_blank" rel="noopener">Delivery page</a>${p.phone ? `<a class="btn btn-line" href="${esc(deliveryWa(r, p))}" target="_blank" rel="noopener">Share delivery link on WhatsApp</a>` : ""}</div>
+      <p class="wide msg" data-courier-message role="status"></p>
+    </div>
     <div class="grid">
       <label>Note for the customer<input data-f="note" value="${esc(r.note || "")}" placeholder="e.g. Hard disk failed, needs replacing"></label>
       <label>Price (AED)<input data-f="quote" type="number" min="0" step="1" value="${r.quote == null ? "" : esc(r.quote)}"></label>
@@ -255,6 +274,28 @@ $("tabs").addEventListener("click", e => { const b = e.target.closest("[data-f]"
 $("qf").addEventListener("input", show);
 $("list").addEventListener("click", async e => {
   const el = e.target.closest(".rep"); if (!el) return; const code = el.getAttribute("data-c"), r = items.find(x => x.code === code); if (!r) return;
+  const courierButton = e.target.closest("[data-save-courier]");
+  if (courierButton) {
+    const status = el.querySelector("[data-courier]");
+    const feedback = el.querySelector("[data-courier-message]");
+    const courierStatus = status.value;
+    if (!Object.hasOwn(COURIER_STATES, courierStatus) || courierButton.disabled) return;
+    courierButton.disabled = true;
+    status.disabled = true;
+    feedback.textContent = "Updating courier status…";
+    const courierUpdated = Date.now();
+    try {
+      await updateRepair(code, { courierStatus, courierUpdated });
+      Object.assign(r, { courierStatus, courierUpdated, updated: courierUpdated });
+      feedback.textContent = "Courier status updated.";
+    } catch (error) {
+      feedback.textContent = "Couldn’t update courier status. Try again.";
+    } finally {
+      courierButton.disabled = false;
+      status.disabled = false;
+    }
+    return;
+  }
   const msg = t => { el.querySelector("[data-msg]").textContent = t; };
   try {
     if (e.target.closest("[data-copy]")) { await navigator.clipboard.writeText(link(r)).catch(() => prompt("", link(r))); msg("Link copied"); return; }
