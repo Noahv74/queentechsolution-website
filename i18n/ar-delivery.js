@@ -1,0 +1,20 @@
+QT_AR.add({
+  "Delivery status | Queen Tech Solutions": "حالة التوصيل | كوين تك للحلول التقنية",
+  "Delivery status": "حالة التوصيل",
+  "Enter your FixTrack code to see if your courier has arrived.": "اكتب كود الإصلاح من FixTrack عشان تعرف إذا كان مندوب التوصيل وصل.",
+  "Track repair": "تابع الإصلاح",
+  "Repair code": "كود الإصلاح",
+  "Check status": "اعرف الحالة",
+  "Need help? Message us on WhatsApp": "محتاج مساعدة؟ كلّمنا على واتساب",
+  "Last courier update": "آخر تحديث للتوصيل",
+  "Awaiting courier update": "في انتظار تحديث التوصيل",
+  "Queen Tech has yet to confirm the courier’s departure.": "كوين تك لسه ما أكدتش إن مندوب التوصيل اتحرك.",
+  "Courier is on the way": "مندوب التوصيل في الطريق",
+  "Please keep your phone nearby in case the courier needs to reach you.": "خلي موبايلك قريب لو مندوب التوصيل احتاج يكلمك.",
+  "Your courier has arrived": "مندوب التوصيل وصل",
+  "Please check your entrance or answer your courier’s call.": "اتأكد من المدخل أو رد على مكالمة مندوب التوصيل.",
+  "Enter a code in the format QT-XXXX-XXXX.": "اكتب الكود بالشكل QT-XXXX-XXXX.",
+  "Checking delivery status…": "بنتحقق من حالة التوصيل…",
+  "We couldn’t find that repair code. Check your WhatsApp message or receipt.": "ما لقيناش كود الإصلاح ده. راجع رسالة واتساب أو الإيصال.",
+  "Delivery status is temporarily unavailable. Please try again.": "حالة التوصيل مش متاحة مؤقتًا. جرّب مرة تانية."
+});
