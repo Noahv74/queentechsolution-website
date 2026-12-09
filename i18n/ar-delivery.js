@@ -4,7 +4,6 @@ QT_AR.add({
   "Enter your shipment code to check your delivery status.": "اكتب كود الشحنة عشان تتابع حالة التوصيل.",
   "Track repair": "تابع الإصلاح",
   "Shipment code": "كود الشحنة",
-  "Try an example shipment": "جرّب شحنة تجريبية",
   "Example shipment": "شحنة تجريبية",
   "Item": "المحتويات",
   "Replacement part": "قطعة غيار",
