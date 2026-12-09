@@ -46,6 +46,6 @@ QT_AR.add({
   "Please check your entrance or answer your courier’s call.": "اتأكد من المدخل أو رد على مكالمة مندوب التوصيل.",
   "Enter a shipment code in the format QT-SHP-000000.": "اكتب كود الشحنة بالشكل QT-SHP-000000.",
   "Checking delivery status…": "بنتحقق من حالة التوصيل…",
-  "We couldn’t find that shipment code. Check the details Queen Tech sent you.": "ما لقيناش كود الشحنة ده. راجع التفاصيل اللي بعتها لك كوين تك.",
+  "The shipment code or recipient name doesn’t match. Check your details and try again.": "كود الشحنة أو اسم المستلم مش مطابق. راجع بياناتك وجرّب تاني.",
   "Delivery status is temporarily unavailable. Please try again.": "حالة التوصيل مش متاحة مؤقتًا. جرّب مرة تانية."
 });

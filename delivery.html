@@ -150,6 +150,7 @@ const dateFormat = new Intl.DateTimeFormat(ar ? "ar-AE" : "en-AE", {
   dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dubai"
 });
 const exampleCode = "QT-SHP-188312";
+const exampleNameMatch = "f3d311be00f672cc5943a238ca4135d8cac1a4a1fa7e0eb52720b77485ef3a3e";
 const $ = id => document.getElementById(id);
 const states = {
   pending: ["Awaiting courier update", "Queen Tech has yet to confirm the courier’s departure."],
@@ -233,8 +234,15 @@ function selectType(type) {
   resetLookup();
 }
 
-function checkShipment() {
-  if (!$("given-name").value.trim() || !$("family-name").value.trim()) {
+function normalizeName(name) {
+  return name.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+async function checkShipment() {
+  const id = ++requestId;
+  const firstName = normalizeName($("given-name").value);
+  const lastName = normalizeName($("family-name").value);
+  if (!firstName || !lastName) {
     showMessage("Enter your first and last name to check your shipment.");
     return;
   }
@@ -244,8 +252,17 @@ function checkShipment() {
     return;
   }
   routeLinks(code);
-  if (code === exampleCode) showExample();
-  else showMessage("We couldn’t find that shipment code. Check the details Queen Tech sent you.");
+  showMessage("Checking delivery status…");
+  try {
+    const input = new TextEncoder().encode([code, firstName, lastName].join("\n"));
+    const bytes = await crypto.subtle.digest("SHA-256", input);
+    if (id !== requestId) return;
+    const match = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, "0")).join("");
+    if (code === exampleCode && match === exampleNameMatch) showExample();
+    else showMessage("The shipment code or recipient name doesn’t match. Check your details and try again.");
+  } catch (error) {
+    if (id === requestId) showMessage("Delivery status is temporarily unavailable. Please try again.");
+  }
 }
 
 async function checkRepair(raw, manual = false) {
