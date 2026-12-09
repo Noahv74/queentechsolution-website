@@ -26,6 +26,10 @@
 .delivery-result[data-state="arrived"] { border-inline-start-color: var(--net); background: var(--net-soft) }
 .delivery-result h2 { font-size: clamp(1.65rem, 5vw, 2.5rem); margin-block-end: 8px }
 .delivery-result p + p { margin-block-start: 6px }
+.delivery-example { margin-block-start: 8px; font-size: .9rem }
+.shipment-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px 16px; margin: 12px 0 0 }
+.shipment-facts dt { color: var(--muted); font-size: .82rem }
+.shipment-facts dd { margin: 0; font-weight: 600 }
 .delivery-help { margin-block-start: 24px }
 </style>
 </head>
@@ -38,27 +42,36 @@
     </a>
     <nav class="links" aria-label="Main">
       <a class="lang-tg" data-lang-toggle href="?lang=ar">العربية</a>
-      <a class="btn btn-line" href="/track.html" id="repair-link">Track repair</a>
+      <a class="btn btn-line" href="/track.html" id="repair-link" hidden>Track repair</a>
     </nav>
   </div>
 </header>
 <main class="wrap delivery">
   <section class="phead">
     <h1>Delivery status</h1>
-    <p class="lede">Enter your FixTrack code to see if your courier has arrived.</p>
+    <p class="lede">Enter your shipment code to check your delivery status.</p>
   </section>
   <form class="delivery-form" id="lookup" autocomplete="off">
-    <label for="repair-code">Repair code</label>
+    <label for="shipment-code">Shipment code</label>
     <div class="lookup">
-      <input id="repair-code" dir="ltr" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="QT-XXXX-XXXX" maxlength="20" required>
+      <input id="shipment-code" dir="ltr" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="QT-SHP-0001" maxlength="20" required>
       <button class="btn btn-gold" type="submit">Check status</button>
     </div>
   </form>
+  <p class="delivery-example"><a href="/delivery.html?c=QT-SHP-0001" id="example-link">Try an example shipment</a></p>
   <div role="status" aria-atomic="true">
     <p id="feedback"></p>
     <section class="card delivery-result" id="result" hidden>
+      <p class="tag" id="example-label" hidden>Example shipment</p>
       <h2 id="status"></h2>
       <p id="detail"></p>
+      <dl class="shipment-facts" id="shipment-facts" hidden>
+        <div><dt>Shipment code</dt><dd><bdi>QT-SHP-0001</bdi></dd></div>
+        <div><dt>Item</dt><dd>Replacement part</dd></div>
+        <div><dt>Origin</dt><dd>Texas, USA</dd></div>
+        <div><dt>Destination</dt><dd>United Arab Emirates</dd></div>
+        <div><dt>Estimated arrival</dt><dd>Pending carrier confirmation</dd></div>
+      </dl>
       <p id="updated" hidden><span>Last courier update</span> <time id="updated-time"></time></p>
     </section>
   </div>
@@ -74,6 +87,7 @@ const lang = ar || params.has("lang") ? (ar ? "&lang=ar" : "&lang=en") : "";
 const dateFormat = new Intl.DateTimeFormat(ar ? "ar-AE" : "en-AE", {
   dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dubai"
 });
+const exampleCode = "QT-SHP-0001";
 const $ = id => document.getElementById(id);
 const states = {
   pending: ["Awaiting courier update", "Queen Tech has yet to confirm the courier’s departure."],
@@ -88,6 +102,7 @@ let displayed = "";
 function routeLinks(code) {
   const suffix = code ? "?c=" + encodeURIComponent(code) + lang : lang.replace("&", "?");
   history.replaceState(null, "", "/delivery.html" + suffix);
+  $("repair-link").hidden = true;
   $("repair-link").href = "/track.html" + suffix;
   document.querySelector("[data-lang-toggle]").href =
     "/delivery.html?" + (code ? "c=" + encodeURIComponent(code) + "&" : "") + "lang=" + (ar ? "en" : "ar");
@@ -99,6 +114,17 @@ function showMessage(message) {
   $("feedback").textContent = window.t(message);
 }
 
+function showExample() {
+  $("feedback").textContent = "";
+  $("result").dataset.state = "in_transit";
+  $("status").textContent = window.t("Shipped from the USA");
+  $("detail").textContent = window.t("Your replacement part is on its way from Texas to the UAE.");
+  $("example-label").hidden = false;
+  $("shipment-facts").hidden = false;
+  $("updated").hidden = true;
+  $("result").hidden = false;
+}
+
 function showStatus(repair) {
   const state = Object.hasOwn(states, repair.courierStatus) ? repair.courierStatus : "pending";
   const timestamp = Number.isFinite(repair.courierUpdated) ? new Date(repair.courierUpdated) : null;
@@ -107,6 +133,9 @@ function showStatus(repair) {
   if (displayed === signature) return;
   displayed = signature;
   $("feedback").textContent = "";
+  $("example-label").hidden = true;
+  $("shipment-facts").hidden = true;
+  $("repair-link").hidden = false;
   $("result").dataset.state = state;
   $("status").textContent = window.t(states[state][0]);
   $("detail").textContent = window.t(states[state][1]);
@@ -119,14 +148,23 @@ function showStatus(repair) {
 }
 
 async function check(raw, manual = false) {
-  const code = cleanCode(raw);
+  const input = String(raw || "").trim().toUpperCase();
+  const shipmentCode = /^QT-SHP-[0-9]{4}$/.test(input) ? input : null;
+  const code = shipmentCode || cleanCode(input);
   if (!manual && (!code || checking || document.hidden)) return;
   const id = ++requestId;
   activeCode = code;
-  checking = !!code;
+  checking = !!code && !shipmentCode;
   if (manual) routeLinks(code);
   if (!code) {
-    showMessage("Enter a code in the format QT-XXXX-XXXX.");
+    showMessage("Enter a shipment code in the format QT-SHP-0001.");
+    return;
+  }
+  if (shipmentCode) {
+    activeCode = null;
+    displayed = "";
+    if (shipmentCode === exampleCode) showExample();
+    else showMessage("We couldn’t find that shipment code. Check the details Queen Tech sent you.");
     return;
   }
   if (manual) showMessage("Checking delivery status…");
@@ -136,7 +174,7 @@ async function check(raw, manual = false) {
     if (repair) showStatus(repair);
     else {
       activeCode = null;
-      showMessage("We couldn’t find that repair code. Check your WhatsApp message or receipt.");
+      showMessage("We couldn’t find that shipment code. Check the details Queen Tech sent you.");
     }
   } catch (error) {
     if (id === requestId) showMessage("Delivery status is temporarily unavailable. Please try again.");
@@ -147,16 +185,15 @@ async function check(raw, manual = false) {
 
 $("lookup").addEventListener("submit", event => {
   event.preventDefault();
-  check($("repair-code").value, true);
+  check($("shipment-code").value, true);
 });
 setInterval(() => check(activeCode), 30000);
 document.addEventListener("visibilitychange", () => check(activeCode));
+$("example-link").href = "/delivery.html?c=" + exampleCode + lang;
 const initialCode = params.get("c");
 if (initialCode) {
-  $("repair-code").value = cleanCode(initialCode) || initialCode;
+  $("shipment-code").value = initialCode;
   check(initialCode, true);
-} else {
-  $("repair-link").href = "/track.html" + lang.replace("&", "?");
 }
 </script>
 </body>
