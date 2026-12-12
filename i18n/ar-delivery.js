@@ -32,7 +32,7 @@ QT_AR.add({
   "Arrives in the UAE": "الوصول إلى الإمارات",
   "Delivered in the UAE": "تم التسليم إلى الوجهة داخل الإمارات",
   "Estimated arrival": "موعد الوصول المتوقع",
-  "Est. 4 working days": "حوالي ٤ أيام عمل",
+  "Est. 3 working days": "حوالي ٣ أيام عمل",
   "Handed to the carrier": "تم تسليم الشحنة للناقل",
   "The sender handed the replacement part to the carrier in Texas.": "سلّم المرسل قطعة الغيار لشركة الشحن في تكساس.",
   "Check status": "اعرف الحالة",
