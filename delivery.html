@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/pages.css">
 <script src="/i18n.js"></script>
 <script src="/i18n/ar-common.js"></script>
-<script src="/i18n/ar-delivery.js?v=20261212"></script>
+<script src="/i18n/ar-delivery.js?v=20261213"></script>
 <script src="/qt-auth-config.js"></script>
 <style>
 .delivery { min-height: calc(100vh - 160px); padding-block-end: 48px }
@@ -105,7 +105,7 @@
       <h2 id="status"></h2>
       <p id="detail"></p>
       <div class="shipment-progress" id="shipment-progress" hidden>
-        <p class="shipment-estimate">Est. 3 working days</p>
+        <p class="shipment-estimate">Est. 2 working days</p>
         <ol class="shipment-route" aria-label="Shipment progress">
           <li><span class="shipment-stop" aria-hidden="true">✓</span><span>Prepared</span></li>
           <li aria-current="step">
@@ -132,7 +132,7 @@
         <div><dt>Destination</dt><dd>Bani Yas, Abu Dhabi, UAE</dd></div>
         <div><dt>Postal code (Onwani)</dt><dd>Pending address confirmation</dd></div>
         <div><dt>Shipment type</dt><dd>Personal</dd></div>
-        <div><dt>Estimated arrival</dt><dd>Est. 3 working days</dd></div>
+        <div><dt>Estimated arrival</dt><dd>Est. 2 working days</dd></div>
       </dl>
       <p id="updated" hidden><span>Last courier update</span> <time id="updated-time"></time></p>
     </section>
@@ -184,7 +184,8 @@ function showExample() {
   $("feedback").textContent = "";
   $("result").dataset.state = "in_transit";
   $("status").textContent = window.t("Handed to the carrier");
-  $("detail").textContent = window.t("The sender handed the replacement part to the carrier in Texas.");
+  $("detail").textContent = window.t("The sender handed the replacement part to the carrier in Texas.") +
+    " " + window.t("Customer service is trying to reach you.");
   $("example-label").hidden = false;
   $("shipment-progress").hidden = false;
   $("shipment-facts").hidden = false;
