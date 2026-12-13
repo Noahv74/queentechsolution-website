@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/pages.css">
 <script src="/i18n.js"></script>
 <script src="/i18n/ar-common.js"></script>
-<script src="/i18n/ar-delivery.js?v=20261213"></script>
+<script src="/i18n/ar-delivery.js?v=20261213-uae"></script>
 <script src="/qt-auth-config.js"></script>
 <style>
 .delivery { min-height: calc(100vh - 160px); padding-block-end: 48px }
@@ -46,10 +46,10 @@
 .shipment-route [aria-current="step"] { font-weight: 700; color: var(--ink) }
 .shipment-route [aria-current="step"] .shipment-stop { border-color: var(--gold); color: var(--gold) }
 .shipment-stop svg { width: 16px; height: 16px }
-.shipment-ship { position: absolute; inset-inline-start: calc(37.5% - 11px); inset-block-start: -17px; width: 22px; height: 22px; color: var(--gold); pointer-events: none; animation: shipment-handoff 850ms ease-out both }
-@keyframes shipment-handoff {
-  from { inset-inline-start: calc(12.5% - 11px) }
-  to { inset-inline-start: calc(37.5% - 11px) }
+.shipment-ship { position: absolute; inset-inline-start: calc(62.5% - 11px); inset-block-start: -17px; width: 22px; height: 22px; color: var(--gold); pointer-events: none; animation: shipment-arrival 850ms ease-out both }
+@keyframes shipment-arrival {
+  from { inset-inline-start: calc(37.5% - 11px) }
+  to { inset-inline-start: calc(62.5% - 11px) }
 }
 @media (prefers-reduced-motion: reduce) { .shipment-ship { animation: none } }
 .delivery-help { margin-block-start: 24px }
@@ -108,6 +108,7 @@
         <p class="shipment-estimate">Est. 2 working days</p>
         <ol class="shipment-route" aria-label="Shipment progress">
           <li><span class="shipment-stop" aria-hidden="true">✓</span><span>Prepared</span></li>
+          <li><span class="shipment-stop" aria-hidden="true">✓</span><span>Handed to carrier</span></li>
           <li aria-current="step">
             <span class="shipment-stop" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">
@@ -115,9 +116,8 @@
                 <path d="M7 13.5h1m8 0h1"/>
               </svg>
             </span>
-            <span>Handed to carrier</span>
+            <span>Arrives in the UAE</span>
           </li>
-          <li><span class="shipment-stop" aria-hidden="true"></span><span>Arrives in the UAE</span></li>
           <li><span class="shipment-stop" aria-hidden="true"></span><span>Delivered in the UAE</span></li>
         </ol>
         <svg class="shipment-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -132,7 +132,7 @@
         <div><dt>Destination</dt><dd>Bani Yas, Abu Dhabi, UAE</dd></div>
         <div><dt>Postal code (Onwani)</dt><dd>Pending address confirmation</dd></div>
         <div><dt>Shipment type</dt><dd>Personal</dd></div>
-        <div><dt>Estimated arrival</dt><dd>Est. 2 working days</dd></div>
+        <div><dt>Estimated delivery</dt><dd>Est. 2 working days</dd></div>
       </dl>
       <p id="updated" hidden><span>Last courier update</span> <time id="updated-time"></time></p>
     </section>
@@ -183,9 +183,8 @@ function showMessage(message) {
 function showExample() {
   $("feedback").textContent = "";
   $("result").dataset.state = "in_transit";
-  $("status").textContent = window.t("Handed to the carrier");
-  $("detail").textContent = window.t("The sender handed the replacement part to the carrier in Texas.") +
-    " " + window.t("Customer service is trying to reach you.");
+  $("status").textContent = window.t("Shipment arrived in the UAE");
+  $("detail").textContent = window.t("Customer service is trying to reach you.");
   $("example-label").hidden = false;
   $("shipment-progress").hidden = false;
   $("shipment-facts").hidden = false;
