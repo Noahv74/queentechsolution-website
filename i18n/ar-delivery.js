@@ -37,7 +37,7 @@ QT_AR.add({
   "Est. 2 working days": "حوالي يومَي عمل",
   "Handed to the carrier": "تم تسليم الشحنة للناقل",
   "The sender handed the replacement part to the carrier in Texas.": "سلّم المرسل قطعة الغيار لشركة الشحن في تكساس.",
-  "Customer service is trying to reach you.": "خدمة العملاء بتحاول تتواصل معاك.",
+  "Customer service is trying to reach you.": "خدمة العملاء تحاول الاتصال بك.",
   "Check status": "اعرف الحالة",
   "Need help?": "محتاج مساعدة؟",
   "Last courier update": "آخر تحديث للتوصيل",
