@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/pages.css">
 <script src="/i18n.js"></script>
 <script src="/i18n/ar-common.js"></script>
-<script src="/i18n/ar-delivery.js?v=20261213-call"></script>
+<script src="/i18n/ar-delivery.js?v=20261215-eta"></script>
 <script src="/qt-auth-config.js"></script>
 <style>
 .delivery { min-height: calc(100vh - 160px); padding-block-end: 48px }
@@ -105,7 +105,7 @@
       <h2 id="status"></h2>
       <p id="detail"></p>
       <div class="shipment-progress" id="shipment-progress" hidden>
-        <p class="shipment-estimate">Est. 2 working days</p>
+        <p class="shipment-estimate"><time datetime="2026-12-16" data-shipment-eta></time></p>
         <ol class="shipment-route" aria-label="Shipment progress">
           <li><span class="shipment-stop" aria-hidden="true">✓</span><span>Prepared</span></li>
           <li><span class="shipment-stop" aria-hidden="true">✓</span><span>Handed to carrier</span></li>
@@ -130,9 +130,9 @@
         <div><dt>Item</dt><dd>Replacement part</dd></div>
         <div><dt>Origin</dt><dd>Texas, USA</dd></div>
         <div><dt>Destination</dt><dd>Bani Yas, Abu Dhabi, UAE</dd></div>
-        <div><dt>Postal code (Onwani)</dt><dd>Pending address confirmation</dd></div>
+        <div><dt>Post office code</dt><dd><bdi>57247</bdi> · <span>Confirmed</span></dd></div>
         <div><dt>Shipment type</dt><dd>Personal</dd></div>
-        <div><dt>Estimated delivery</dt><dd>Est. 2 working days</dd></div>
+        <div><dt>Estimated delivery</dt><dd><time datetime="2026-12-16" data-shipment-eta></time></dd></div>
       </dl>
       <p id="updated" hidden><span>Last courier update</span> <time id="updated-time"></time></p>
     </section>
@@ -184,7 +184,18 @@ function showExample() {
   $("feedback").textContent = "";
   $("result").dataset.state = "in_transit";
   $("status").textContent = window.t("Shipment arrived in the UAE");
-  $("detail").textContent = window.t("Customer service is trying to reach you.");
+  $("detail").textContent = "";
+  $("detail").hidden = true;
+  const dayInUAE = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Dubai", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(new Date());
+  for (const estimate of document.querySelectorAll("[data-shipment-eta]")) {
+    const due = estimate.dateTime;
+    const previousDay = new Date(Date.parse(due) - 86400000).toISOString().slice(0, 10);
+    const label = dayInUAE === previousDay ? "Expected by tomorrow · 16 December 2026"
+      : dayInUAE === due ? "Expected today · 16 December 2026" : "16 December 2026";
+    estimate.textContent = window.t(label);
+  }
   $("example-label").hidden = false;
   $("shipment-progress").hidden = false;
   $("shipment-facts").hidden = false;
@@ -206,6 +217,7 @@ function showStatus(repair) {
   $("repair-link").hidden = false;
   $("result").dataset.state = state;
   $("status").textContent = window.t(states[state][0]);
+  $("detail").hidden = false;
   $("detail").textContent = window.t(states[state][1]);
   $("updated").hidden = !updated;
   if (updated) {
