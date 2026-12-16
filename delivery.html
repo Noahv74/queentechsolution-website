@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/pages.css">
 <script src="/i18n.js"></script>
 <script src="/i18n/ar-common.js"></script>
-<script src="/i18n/ar-delivery.js?v=20261215-eta"></script>
+<script src="/i18n/ar-delivery.js?v=20261216-handoff"></script>
 <script src="/qt-auth-config.js"></script>
 <style>
 .delivery { min-height: calc(100vh - 160px); padding-block-end: 48px }
@@ -132,7 +132,7 @@
         <div><dt>Destination</dt><dd>Bani Yas, Abu Dhabi, UAE</dd></div>
         <div><dt>Post office code</dt><dd><bdi>57247</bdi> · <span>Confirmed</span></dd></div>
         <div><dt>Shipment type</dt><dd>Personal</dd></div>
-        <div><dt>Estimated delivery</dt><dd><time datetime="2026-12-16" data-shipment-eta></time></dd></div>
+        <div><dt>Expected handover to the UAE carrier</dt><dd><time datetime="2026-12-16" data-shipment-eta></time></dd></div>
       </dl>
       <p id="updated" hidden><span>Last courier update</span> <time id="updated-time"></time></p>
     </section>
@@ -191,9 +191,9 @@ function showExample() {
   }).format(new Date());
   for (const estimate of document.querySelectorAll("[data-shipment-eta]")) {
     const due = estimate.dateTime;
-    const previousDay = new Date(Date.parse(due) - 86400000).toISOString().slice(0, 10);
-    const label = dayInUAE === previousDay ? "Expected by tomorrow · 16 December 2026"
-      : dayInUAE === due ? "Expected today · 16 December 2026" : "16 December 2026";
+    const label = dayInUAE === due
+      ? "Expected handover to the UAE carrier today · 16 December 2026"
+      : "Expected handover to the UAE carrier · 16 December 2026";
     estimate.textContent = window.t(label);
   }
   $("example-label").hidden = false;
