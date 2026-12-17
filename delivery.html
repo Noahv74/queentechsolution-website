@@ -30,7 +30,7 @@
 .lookup { display: flex; flex-wrap: wrap; gap: 8px }
 .lookup input { flex: 1 1 200px; width: auto; font: 600 1rem var(--f-mono); text-transform: uppercase }
 .delivery-result { max-width: 520px; margin-block: 12px; border-inline-start: 4px solid var(--gold) }
-.delivery-result[data-state="arrived"] { border-inline-start-color: var(--net); background: var(--net-soft) }
+.delivery-result[data-state="arrived"], .delivery-result[data-state="delivered"] { border-inline-start-color: var(--net); background: var(--net-soft) }
 .delivery-result h2 { font-size: clamp(1.65rem, 5vw, 2.5rem); margin-block-end: 8px }
 .delivery-result p + p { margin-block-start: 6px }
 .shipment-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px 16px; margin: 12px 0 0 }
@@ -46,10 +46,10 @@
 .shipment-route [aria-current="step"] { font-weight: 700; color: var(--ink) }
 .shipment-route [aria-current="step"] .shipment-stop { border-color: var(--gold); color: var(--gold) }
 .shipment-stop svg { width: 16px; height: 16px }
-.shipment-ship { position: absolute; inset-inline-start: calc(62.5% - 11px); inset-block-start: -17px; width: 22px; height: 22px; color: var(--gold); pointer-events: none; animation: shipment-arrival 850ms ease-out both }
+.shipment-ship { position: absolute; inset-inline-start: calc(87.5% - 11px); inset-block-start: -17px; width: 22px; height: 22px; color: var(--gold); pointer-events: none; animation: shipment-arrival 850ms ease-out both }
 @keyframes shipment-arrival {
-  from { inset-inline-start: calc(37.5% - 11px) }
-  to { inset-inline-start: calc(62.5% - 11px) }
+  from { inset-inline-start: calc(62.5% - 11px) }
+  to { inset-inline-start: calc(87.5% - 11px) }
 }
 @media (prefers-reduced-motion: reduce) { .shipment-ship { animation: none } }
 .delivery-help { margin-block-start: 24px }
@@ -109,6 +109,7 @@
         <ol class="shipment-route" aria-label="Shipment progress">
           <li><span class="shipment-stop" aria-hidden="true">✓</span><span>Prepared</span></li>
           <li><span class="shipment-stop" aria-hidden="true">✓</span><span>Handed to carrier</span></li>
+          <li><span class="shipment-stop" aria-hidden="true">✓</span><span>Arrives in the UAE</span></li>
           <li aria-current="step">
             <span class="shipment-stop" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">
@@ -116,9 +117,8 @@
                 <path d="M7 13.5h1m8 0h1"/>
               </svg>
             </span>
-            <span>Arrives in the UAE</span>
+            <span>Delivered in the UAE</span>
           </li>
-          <li><span class="shipment-stop" aria-hidden="true"></span><span>Delivered in the UAE</span></li>
         </ol>
         <svg class="shipment-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path d="M9 5h6v5M12 2v3M6 12V8h12v4M4 16l-1-3 9-4 9 4-1 3"/>
@@ -182,8 +182,8 @@ function showMessage(message) {
 
 function showExample() {
   $("feedback").textContent = "";
-  $("result").dataset.state = "in_transit";
-  $("status").textContent = window.t("Handed over to the UAE carrier");
+  $("result").dataset.state = "delivered";
+  $("status").textContent = window.t("Delivered in the UAE");
   $("detail").textContent = "";
   $("detail").hidden = true;
   $("example-label").hidden = false;
