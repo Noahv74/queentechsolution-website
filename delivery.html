@@ -101,7 +101,6 @@
   <div role="status" aria-atomic="true">
     <p id="feedback"></p>
     <section class="card delivery-result" id="result" hidden>
-      <p class="tag" id="example-label" hidden>Example shipment</p>
       <h2 id="status"></h2>
       <p id="detail"></p>
       <div class="shipment-progress" id="shipment-progress" hidden>
@@ -186,7 +185,6 @@ function showExample() {
   $("status").textContent = window.t("Delivered in the UAE");
   $("detail").textContent = "";
   $("detail").hidden = true;
-  $("example-label").hidden = false;
   $("shipment-progress").hidden = false;
   $("shipment-facts").hidden = false;
   $("updated").hidden = true;
@@ -201,7 +199,6 @@ function showStatus(repair) {
   if (displayed === signature) return;
   displayed = signature;
   $("feedback").textContent = "";
-  $("example-label").hidden = true;
   $("shipment-progress").hidden = true;
   $("shipment-facts").hidden = true;
   $("repair-link").hidden = false;
