@@ -37,6 +37,7 @@ QT_AR.add({
   "17 December 2026": "17 ديسمبر 2026",
   "Handed to the carrier": "تم تسليم الشحنة للناقل",
   "The sender handed the replacement part to the carrier in Texas.": "سلّم المرسل قطعة الغيار لشركة الشحن في تكساس.",
+  "Upload receiver ID": "رفع هوية المستلم",
   "Check status": "اعرف الحالة",
   "Need help?": "محتاج مساعدة؟",
   "Last courier update": "آخر تحديث للتوصيل",
