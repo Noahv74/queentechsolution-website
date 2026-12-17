@@ -183,8 +183,6 @@ footer a{color:var(--muted)}
 .rv .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pill{font:600 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:3px;border:1px solid var(--line-2);color:var(--muted)}
 .pill.ok{color:var(--net,#12805C);border-color:rgba(143,198,163,.5)}.pill.wait{color:var(--gold-2);border-color:color-mix(in srgb,var(--gold) 50%,transparent)}
-.qrbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.qrbox svg,.qrbox img{width:150px;height:150px;background:#fff;padding:8px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -194,21 +192,17 @@ footer a{color:var(--muted)}
       <svg class="crown" viewBox="0 0 36 36" aria-hidden="true"><rect x=".5" y=".5" width="35" height="35" rx="5" fill="none" stroke="var(--gold)"/><path d="M8 23.5 L9.6 12.5 L14.4 17.6 L18 10 L21.6 17.6 L26.4 12.5 L28 23.5 Z" fill="var(--gold)"/><rect x="8" y="25.2" width="20" height="2.4" rx="1" fill="var(--gold)"/></svg>
       <span><b>Queen Tech</b><small>Reviews · admin</small></span>
     </a>
-    <nav class="links" aria-label="Main"><a class="btn btn-line" href="/repairs-admin.html">Repairs</a><a class="btn btn-line" href="/reviews.html">Public wall</a></nav>
+    <nav class="links" aria-label="Main"><a class="btn btn-line" href="/repairs-admin.html">Repairs</a></nav>
   </div>
 </header>
 <main class="wrap" translate="no">
   <section class="phead"><span class="tag">Reviews · Admin</span><h1>Review <em>inbox.</em></h1><p class="muted">Publish every genuine review, good or bad. Remove only spam, insults or private details (phone numbers, addresses). Reply politely to the bad ones: visitors read the reply more than the complaint.</p></section>
   <div id="gate" class="tcard"><div class="spin"></div></div>
   <div id="app" hidden>
-    <details class="tcard"><summary><b>QR code + link for customers</b></summary>
-      <div class="qrbox"><div id="qr"></div><div><p>Print it or show it on your phone after a job. Link:</p><p><code id="qlink"></code></p><button class="btn btn-line" type="button" id="qcopy">Copy link</button></div></div>
-    </details>
     <div class="tabs" id="tabs"><button data-f="wait" aria-pressed="true">Waiting</button><button data-f="live" aria-pressed="false">Published</button><button data-f="all" aria-pressed="false">All</button></div>
     <div id="list"></div>
   </div>
 </main>
-<script src="/vendor/qrcode.js"></script>
 <script type="module">
 import { firebase } from "/qt-auth.js";
 import { isAdmin } from "/qt-repairs.js";
@@ -252,9 +246,6 @@ $("list").addEventListener("click", async e => {
     show();
   } catch (err) { msg("Couldn't save: " + (err.code || err.message)); }
 });
-const link = location.origin + "/reviews.html?write=1";
-$("qlink").textContent = link; $("qcopy").onclick = () => navigator.clipboard.writeText(link).then(() => $("qcopy").textContent = "Copied ✓", () => prompt("", link));
-try { const q = qrcode(0, "M"); q.addData(link); q.make(); $("qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) {}
 const fb = await firebase();
 fb.onAuthStateChanged(fb.auth, async u => {
   if (!u) { $("gate").innerHTML = '<h2>Sign in</h2><a class="btn btn-gold" href="/account.html?next=/reviews-admin.html">Sign in</a>'; return; }

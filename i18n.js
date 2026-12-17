@@ -27,7 +27,7 @@
     APP=sessionStorage.getItem("qt-app")==="1"||matchMedia("(display-mode: standalone)").matches;
   }catch(e){}
   /* Analytics (Google Analytics 4). Off until a Measurement ID is pasted below, e.g. "G-ABC123XYZ".
-     Counts page views and the clicks that bring work: email, review, bookings and quote forms.
+     Counts page views and the clicks that bring work: email, bookings and quote forms.
      In Google Analytics, mark whatsapp_click, call_click, booking and lead_form as key events. */
   var GA_ID="";
   window.qtTrack=function(n,p){try{if(window.gtag)window.gtag("event",n,Object.assign({page:location.pathname},p||{}))}catch(e){}};
@@ -37,7 +37,7 @@
     var ga=document.createElement("script");ga.async=true;ga.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(ga);
     document.addEventListener("click",function(e){
       var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";
-      var k=/^https:\/\/wa\.me\//.test(h)?"whatsapp_click":/^tel:/.test(h)?"call_click":/^mailto:/.test(h)?"email_click":/g\.page\/r\/.+\/review/.test(h)?"review_click":/maps\.app\.goo\.gl/.test(h)?"map_click":null;
+      var k=/^https:\/\/wa\.me\//.test(h)?"whatsapp_click":/^tel:/.test(h)?"call_click":/^mailto:/.test(h)?"email_click":null;
       if(k)window.qtTrack(k,{label:(a.textContent||"").trim().slice(0,60)});
     },true);
   }}catch(e){}

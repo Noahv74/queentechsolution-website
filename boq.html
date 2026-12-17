@@ -279,7 +279,7 @@ footer{padding-block:28px 40px;color:var(--dim);font:500 .72rem var(--f-mono);le
       <div class="field"><label for="p-cid">Client ID</label><input id="p-cid" data-p="clientId" inputmode="numeric"></div>
       <div class="field"><label for="p-phone">Client phone</label><input id="p-phone" data-p="phone" type="tel" placeholder="9715…"></div>
       <div class="field s2"><label for="p-email">Client email</label><input id="p-email" data-p="email" type="email"></div>
-      <div class="field"><label for="p-loc">Location link</label><input id="p-loc" data-p="location" type="url" placeholder="maps.app.goo.gl/…"></div>
+      <div class="field"><label for="p-loc">Location link</label><input id="p-loc" data-p="location" type="url" placeholder="https://"></div>
       <div class="field"><label for="p-coord">Coordinates</label>
         <div style="display:flex;gap:6px"><input id="p-coord" data-p="coords" placeholder="24.56, 54.45"><button class="btn btn-line btn-sm" type="button" id="btnGeo" title="Use my current location" aria-label="Use my current location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div></div>
       <div class="field"><label for="p-tech">Technician</label><input id="p-tech" data-p="tech"></div>
@@ -460,7 +460,7 @@ document.querySelectorAll("[data-p]").forEach(function(el){
 $("btnGeo").addEventListener("click",function(){
   if(!navigator.geolocation){toast("Location isn't available on this device");return}
   navigator.geolocation.getCurrentPosition(function(p){var c=p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6);$("p-coord").value=c;S.project.coords=c;
-    if(!S.project.location){S.project.location="https://maps.google.com/?q="+c;$("p-loc").value=S.project.location}save();toast("Location added")},
+    save();toast("Coordinates added")},
     function(){toast("Couldn't get the location. Check location permission.")},{enableHighAccuracy:true,timeout:10000});
 });
 

@@ -302,7 +302,7 @@ function showResult(){
   if(d.manual&&d.manual.length)h+='<div><h4 style="margin-bottom:8px">'+esc(L.manual)+'</h4><div class="mlinks">'+d.manual.map(function(m){return'<a href="'+esc(m[1])+'" target="_blank" rel="noopener">📄 '+esc(m[0])+'</a>'}).join("")+'</div></div>';
   h+='<div class="acts"><button class="btn btn-gold" type="button" id="okb">'+esc(L.ok)+'</button><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waHref(c.c+" ("+T(c.t)+")")+'">'+esc(L.wa)+'</a><button class="btn btn-line" type="button" id="cpb">'+esc(L.copy)+'</button></div></div>';
   out.innerHTML=h;
-  $("okb").addEventListener("click",function(){this.textContent=L.thanks;this.disabled=true;if(window.QTReview)setTimeout(function(){window.QTReview.ask("tools",true)},900)});
+  $("okb").addEventListener("click",function(){this.textContent=L.thanks;this.disabled=true});
   $("cpb").addEventListener("click",function(){var b=this,u=location.origin+location.pathname+(ar?"?lang=ar":"")+location.hash;
     function ok(){b.textContent=L.copied;setTimeout(function(){b.textContent=L.copy},1500)}
     try{navigator.clipboard.writeText(u).then(ok,function(){prompt("",u)})}catch(x){prompt("",u)}});

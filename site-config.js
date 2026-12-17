@@ -10,7 +10,6 @@ window.QT_SITE = {
   /* AI worker address (ai-worker/README.md), e.g. "https://queentech-ai.<name>.workers.dev".
      While empty, the بكام؟ page links to the stores; when set, it searches the web live for every store that sells the product. */
   aiWorker: "",
-  reviewUrl: "https://g.page/r/CXPWAzSYn864ECE/review"   /* Google Business "write a review" link */,
   /* Google AdSense publisher ID (the AdSense tag itself is in the <head> of each public page).
      adsPages = where the games may call ads between levels / rewarded ads (Google's Ad Placement API). */
   adsClient: "ca-pub-5383296169254857",
