@@ -53,6 +53,14 @@
 }
 @media (prefers-reduced-motion: reduce) { .shipment-ship { animation: none } }
 .delivery-help { margin-block-start: 24px }
+
+.contact-update { margin-block-start:18px; padding:16px; border:1px solid var(--line-2); border-radius:8px; background:var(--bg) }
+.contact-update h3, .contact-update p { margin-block:0 8px }
+.contact-update label, .contact-update input { display:block }
+.contact-update input { width:100%; margin-block:4px 12px; padding:10px; border:1px solid var(--line-2); border-radius:4px; color:var(--ink); background:var(--bg); font:inherit }
+.contact-update .btn { margin-block-start:4px; white-space:normal }
+#contact-update-feedback:empty { display:none }
+#contact-review p { overflow-wrap:anywhere }
 </style>
 </head>
 <body>
@@ -133,7 +141,28 @@
         <div><dt>Shipment type</dt><dd>Personal</dd></div>
         <div><dt>Handed over to the UAE carrier</dt><dd><time datetime="2026-12-17">17 December 2026</time></dd></div>
       </dl>
-      <p id="receiver-id-action" hidden><a class="btn btn-line" href="https://docs.google.com/forms/d/e/1FAIpQLSfdz7NqTGMLpkqRo82YutRs_sxC7z8KPBbQgBceRbcUrdZRpw/viewform" target="_blank" rel="noopener noreferrer">Upload receiver ID</a></p>
+      <section id="contact-update" class="contact-update" hidden>
+        <div id="contact-update-fields">
+          <h3 data-contact-ar="يرجى تحديث بيانات الاتصال">Please update your contact information</h3>
+          <p data-contact-ar="حاولنا الاتصال بك بخصوص شحنتك ولم نتلقَّ ردًا. يرجى تحديث رقم هاتفك وبريدك الإلكتروني.">We tried to reach you about your shipment but didn’t receive a response. Please update your phone number and email address.</p>
+          <form id="contact-update-form">
+            <div id="contact-edit-fields">
+              <label for="contact-phone" data-contact-ar="رقم الهاتف">Phone number</label>
+              <input id="contact-phone" type="tel" dir="ltr" autocomplete="tel" maxlength="25" required>
+              <label for="contact-email" data-contact-ar="البريد الإلكتروني">Email address</label>
+              <input id="contact-email" type="email" dir="ltr" autocomplete="email" maxlength="254" required>
+              <button type="submit" class="btn btn-gold" data-contact-ar="تحديث بيانات الاتصال">Update contact information</button>
+            </div>
+            <div id="contact-review" hidden>
+              <p data-contact-ar="يرجى مراجعة بيانات الاتصال وتأكيدها.">Please review and confirm both contact details.</p>
+              <p><bdi id="contact-review-phone"></bdi><br><bdi id="contact-review-email"></bdi></p>
+              <button type="button" id="contact-confirm" class="btn btn-gold" data-contact-ar="تأكيد التحديث">Confirm changes</button>
+              <button type="button" id="contact-edit" class="btn btn-line" data-contact-ar="تعديل البيانات">Edit details</button>
+            </div>
+          </form>
+        </div>
+        <p id="contact-update-feedback" role="status" tabindex="-1"></p>
+      </section>
       <p id="updated" hidden><span>Last courier update</span> <time id="updated-time"></time></p>
     </section>
   </div>
@@ -176,11 +205,12 @@ function routeLinks(code) {
 
 function showMessage(message) {
   displayed = "";
+  contactLookup = null;
   $("result").hidden = true;
   $("feedback").textContent = window.t(message);
 }
 
-function showExample() {
+function showExample(lookup) {
   $("feedback").textContent = "";
   $("result").dataset.state = "delivered";
   $("status").textContent = window.t("Delivered in the UAE");
@@ -188,7 +218,7 @@ function showExample() {
   $("detail").hidden = true;
   $("shipment-progress").hidden = false;
   $("shipment-facts").hidden = false;
-  $("receiver-id-action").hidden = false;
+  void openContactUpdate(lookup);
   $("updated").hidden = true;
   $("result").hidden = false;
 }
@@ -203,7 +233,7 @@ function showStatus(repair) {
   $("feedback").textContent = "";
   $("shipment-progress").hidden = true;
   $("shipment-facts").hidden = true;
-  $("receiver-id-action").hidden = true;
+  contactUpdate.hidden = true;
   $("repair-link").hidden = false;
   $("result").dataset.state = state;
   $("status").textContent = window.t(states[state][0]);
@@ -216,6 +246,157 @@ function showStatus(repair) {
   }
   $("result").hidden = false;
 }
+
+
+const contactEndpoint = "https://script.google.com/macros/s/AKfycbxq2_sw4h3pPKDg7_R3L3x0sKDnBi9B_xlJB8cbh4Fan8D-XKbVxwEEs6P94fm7okVh/exec";
+const contactUpdate = $("contact-update");
+const contactDetails = $("contact-update-fields");
+const contactForm = $("contact-update-form");
+const editFields = $("contact-edit-fields");
+const contactReview = $("contact-review");
+const contactPhone = $("contact-phone");
+const contactEmail = $("contact-email");
+const confirmContact = $("contact-confirm");
+const editContact = $("contact-edit");
+const contactFeedback = $("contact-update-feedback");
+const contactText = ar ? {
+  done: "سنتواصل معك قريبًا.",
+  checking: "جارٍ التحقق من حالة التحديث…",
+  saving: "جارٍ حفظ بيانات الاتصال…",
+  failed: "تعذّر حفظ التحديث. حاول مرة أخرى.",
+  badPhone: "أدخل رقم هاتف صحيحًا."
+} : {
+  done: "We will contact you soon.",
+  checking: "Checking update status…",
+  saving: "Saving contact information…",
+  failed: "The update couldn’t be saved. Please try again.",
+  badPhone: "Enter a valid phone number."
+};
+let contactLookup = null;
+let contactConfirmed = false;
+if (ar) {
+  for (const element of contactUpdate.querySelectorAll("[data-contact-ar]")) {
+    element.textContent = element.dataset.contactAr;
+  }
+}
+
+function contactRequest(action, lookup, contact = {}) {
+  return new Promise((resolve, reject) => {
+    const nonce = crypto.randomUUID();
+    const reply = document.createElement("iframe");
+    reply.title = "Shipment contact update response";
+    reply.name = "contact-" + nonce;
+    reply.hidden = true;
+    const request = document.createElement("form");
+    request.action = contactEndpoint;
+    request.method = "POST";
+    request.target = reply.name;
+    request.hidden = true;
+    for (const [name, value] of Object.entries({action, nonce, ...lookup, ...contact})) {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = name;
+      input.value = value;
+      request.append(input);
+    }
+    function cleanup() {
+      clearTimeout(timeout);
+      window.removeEventListener("message", onMessage);
+      reply.remove();
+      request.remove();
+    }
+    function onMessage(event) {
+      if (!/^https:\/\/(?:[a-z0-9-]+\.)*(?:googleusercontent\.com|script\.google\.com)$/i.test(event.origin)
+          || event.data?.type !== "qt-contact-response" || event.data?.nonce !== nonce) return;
+      cleanup();
+      resolve(event.data.state);
+    }
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error("Contact update timed out"));
+    }, 20000);
+    window.addEventListener("message", onMessage);
+    document.body.append(reply, request);
+    request.submit();
+  });
+}
+
+function showContactComplete() {
+  contactConfirmed = true;
+  contactDetails.hidden = true;
+  contactFeedback.textContent = contactText.done;
+}
+
+async function openContactUpdate(lookup) {
+  contactLookup = lookup;
+  contactUpdate.hidden = false;
+  if (contactConfirmed) {
+    showContactComplete();
+    return;
+  }
+  contactDetails.hidden = true;
+  contactFeedback.textContent = contactText.checking;
+  try {
+    const state = await contactRequest("status", lookup);
+    if (contactLookup !== lookup) return;
+    if (state === "confirmed") {
+      showContactComplete();
+      return;
+    }
+  } catch {
+    if (contactLookup !== lookup) return;
+  }
+  contactDetails.hidden = false;
+  contactFeedback.textContent = "";
+}
+
+contactPhone.addEventListener("input", () => contactPhone.setCustomValidity(""));
+contactForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const phone = contactPhone.value.trim();
+  const digits = phone.replace(/\D/g, "");
+  if (!/^\+?[0-9][0-9 ().-]{6,24}$/.test(phone) || digits.length < 7 || digits.length > 15) {
+    contactPhone.setCustomValidity(contactText.badPhone);
+    contactPhone.reportValidity();
+    return;
+  }
+  $("contact-review-phone").textContent = phone;
+  $("contact-review-email").textContent = contactEmail.value.trim();
+  editFields.hidden = true;
+  contactReview.hidden = false;
+  contactFeedback.textContent = "";
+  confirmContact.focus();
+});
+
+editContact.addEventListener("click", () => {
+  contactReview.hidden = true;
+  editFields.hidden = false;
+  contactFeedback.textContent = "";
+  contactPhone.focus();
+});
+
+confirmContact.addEventListener("click", async () => {
+  if (!contactLookup || contactConfirmed || confirmContact.disabled) return;
+  const lookup = contactLookup;
+  confirmContact.disabled = editContact.disabled = true;
+  contactFeedback.textContent = contactText.saving;
+  try {
+    const state = await contactRequest("confirm", lookup, {
+      phone: contactPhone.value.trim(),
+      email: contactEmail.value.trim()
+    });
+    if (state !== "confirmed") throw new Error("Contact details were not saved");
+    contactForm.reset();
+    $("contact-review-phone").textContent = "";
+    $("contact-review-email").textContent = "";
+    showContactComplete();
+    if (contactLookup) contactFeedback.focus();
+  } catch {
+    if (contactLookup === lookup) contactFeedback.textContent = contactText.failed;
+  } finally {
+    confirmContact.disabled = editContact.disabled = false;
+  }
+});
 
 const shipmentPattern = /^QT-SHP-[0-9]{6}$/;
 
@@ -263,7 +444,7 @@ async function checkShipment() {
     const bytes = await crypto.subtle.digest("SHA-256", input);
     if (id !== requestId) return;
     const match = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, "0")).join("");
-    if (code === exampleCode && match === exampleNameMatch) showExample();
+    if (code === exampleCode && match === exampleNameMatch) showExample({ code, first: firstName, last: lastName });
     else showMessage("The shipment code or recipient name doesn’t match. Check your details and try again.");
   } catch (error) {
     if (id === requestId) showMessage("Delivery status is temporarily unavailable. Please try again.");
@@ -324,3 +505,4 @@ if (initialCode?.startsWith("QT-SHP-")) {
 </script>
 </body>
 </html>
+
